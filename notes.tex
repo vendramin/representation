@@ -1,11 +1,5 @@
-\documentclass[12pt]{amsproc}
-
-\newcommand{\course}{Representation theory of algebras}
-\input{mystuff}
-
-\usepackage{makecell}
-\setcellgapes{3pt}
-
+\documentclass[12pt,oneside]{amsproc}
+\usepackage{mynotes}
 
 \renewcommand{\sl}{\mathfrak{sl}}
 \newcommand{\cC}{\mathcal{C}}
@@ -20,84 +14,73 @@
 \newcommand{\Inf}{\operatorname{Inf}}
 \newcommand{\Tchar}{\mathbf{1}}
 
-%\newcommand{\Q}{\mathbb{Q}}
-%\newcommand{\Z}{\mathbb{Z}}
-%\newcommand{\F}{\mathbb{F}}
-%\newcommand{\R}{\mathbb{R}}
-%\newcommand{\C}{\mathbb{C}}
-%\renewcommand{\H}{\mathbb{H}}
 
-%\usepackage{mathptmx}
-%\usepackage{newtxtext}
+
+\renewcommand{\course}{Representation theory of algebras}
+
+\title{\course}
+\author{Leandro Vendramin}
+\address{Department of Mathematics and Data
+Science, Vrije Universiteit Brussel, Pleinlaan 2, 1050 Brussel}
+\email{Leandro.Vendramin@vub.be}
+
+\makeindex 
 
 \begin{document}
 
- \begin{abstract}
- The notes correspond to the master
- course \textbf{Representation Theory of Algebras} of the
- Vrije Universiteit Brussel,
- Faculty of Sciences,
- Department of Mathematics and Data Sciences. \end{abstract}
+\cleardoublepage
+\pagenumbering{roman}
+
+\begin{abstract}
+    The notes correspond to the bachelor 
+    course \textbf{Representation Theory of Algebras} of the
+    Vrije Universiteit Brussel, 
+    Faculty of Sciences, 
+    Department of Mathematics and Data Sciences. 
+\end{abstract}
 
 \maketitle
+\listoflectures
+
+\vspace{5cm}
+\begin{figure}[h]
+    \includegraphics[scale=0.2]{images/VUB.jpg}
+\end{figure}
+
+\thispagestyle{empty}
 
 \setcounter{tocdepth}{1}
+
+\newpage
+\thispagestyle{empty}
 \tableofcontents
 
-\TOCpart{Part 1}
+\newpage
+\pagenumbering{arabic}
 
-\include{introduction}
-%\include{subsections}
-
-% \usepackage{fancyhdr}
-% \pagestyle{fancy}
-% \fancyhf{}
-% \fancyfoot[R]{\thepage}
-% \fancyhead[L]{\course}
-% \fancyhead[R]{Lecture \thesection}
-% \setlength{\headheight}{14pt}
+\input{introduction}
 
 \include{01}
-\include{02}
-\include{03}
-\include{04}
-\include{05}
-\include{06}
-\include{07}
-\include{08}
-\include{09}
-\include{10}
-\include{11}
-\include{12}
+\input{02}
+\input{03}
+\input{04}
+\input{05}
+\input{06}
+\input{07}
+\input{08}
+\input{09}
+\input{10}
+\input{11}
+\input{12}
 
-\TOCpart{Part 2}
+%\fancyhf{}
+%\fancyfoot[R]{\thepage}
+%\fancyhead[L]{\course}
+%\setlength{\headheight}{14pt}
 
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot[R]{\thepage}
-\fancyhead[L]{\course}
-\fancyhead[R]{Final projects}
-\setlength{\headheight}{14pt}
-\newpage
-
-\input{topics/dihedral}
-\include{topics/hurwitz}
-%\include{topics/gallagher} % not finished 
-\include{topics/induction} 
-\include{topics/herstein} % this goes to non-commutative algebra
-\include{topics/wall} 
-\include{topics/fourier}
-
-\TOCpart{Part 3}
-\newpage
-
-\input{topics}
-\include{solutions}
-
-\newpage 
 \bibliographystyle{abbrv}
 \bibliography{refs}
+
 \printindex
 
 \end{document}
-
