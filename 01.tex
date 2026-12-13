@@ -19,13 +19,14 @@ a(\lambda b+\mu c)=\lambda(ab)+\mu(ac),
 \quad
 (\lambda a+\mu b)c=\lambda(ac)+\mu (bc)
 \]
-for all $a,b,c\in A$. If $A$ contains 
+for all $a,b,c\in A$ and $\lambda,\mu\in\C$. If $A$ contains 
 an element $1_A\in A$ such that $1_Aa=a1_A=a$ for all $a\in A$, then $A$ is 
 a unitary algebra. Our algebras will be unitary. 
 
 Our algebras will also be finite-dimensional. 
 Clearly, $\C$ is an algebra. Other 
-examples of algebras are $\C[X]$ and $M_n(\C)$. 
+examples of algebras are $M_n(\C)$ and 
+$\C[X]$, though the latter is infinite-dimensional.  
 
 \index{Module}
 \index{Submodule}
@@ -33,7 +34,7 @@ A (left) \emph{module} $M$ (over a unitary
 algebra $A$) is an abelian group $M$
 together with a map $A\times M\to M$, $(a,m)\mapsto am$, such that
 $1_Am=m$ for all $m\in M$ and 
-$a(bm)=(ab)m$ and $a(m+m_1)=am+am_1$ for all $a,b\in A$ and $m,m_1\in M$. 
+$a(a_1m)=(aa_1)m$, $(a+a_1)m=am+a_1m$, and $a(m+m_1)=am+am_1$ for all $a,a_1\in A$ and $m,m_1\in M$. 
 A \emph{submodule} $N$ of $M$ is a subgroup 
 $N$ such that $an\in N$ for all $a\in A$ and $n\in N$. 
 
@@ -51,14 +52,15 @@ are the only submodules of $M$.
 A finite-dimensional module $M$  
 is said to be \emph{semisimple} if $M$ is a direct sum of 
 finitely many simple submodules. 
-Clearly, simple modules are semisimple. Moreover, any finite direct sum of semisimples is semisimple. 
+Clearly, simple modules are semisimple. Moreover, any finite direct sum of semisimple modules is semisimple. 
 
 
 \index{Algebra!semisimple}
 A finite-dimensional algebra $A$ is said to be \emph{semisimple} if
-every finitely-generated $A$-module is semisimple. 
+every finitely generated $A$-module is semisimple. 
 
 \begin{theorem}[Artin--Wedderburn]
+    \index{Artin--Wedderburn theorem}
 Let $A$ be a complex finite-dimensional semisimple algebra, say with  
 $k$ isomorphism classes of simple modules. Then 
 \[
@@ -66,20 +68,21 @@ A\simeq M_{n_1}(\C)\times\cdots\times M_{n_k}(\C)
 \]
 for some $n_1,\dots,n_k\in\Z_{>0}$. \end{theorem}
 
-The unique simple module of the algebra $M_{n_j}(\C)$ 
+The unique (up to isomorphism) simple module of the algebra $M_{n_j}(\C)$ 
 is the column space $\C^{n_j}$. This means that the simple component of dimension $n_j^2$ has a simple module of dimension $n_j$. 
 
+\index{Jacobson radical}
 We also give some basic facts on the Jacobson radical
 of finite-dimensional algebras. If $A$ is a finite-dimensional algebra, the \emph{Jacobson radical} is defined as 
 \[
 J(A)=\bigcap\{M:M\text{ is a maximal left ideal of $A$}\}. 
 \]
-It turns out that $J(A)$ is an ideal of $A$. If $A$ is
-unitary, then Zorn's lemma implies that there a 
-maximal left ideal of $A$ and hence $J(A)\ne A$. 
+It turns out that $J(A)$ is an ideal of $A$.
+If $A\ne\{0\}$, then any proper left ideal of $A$
+of largest dimension is maximal. Hence $J(A)\ne A$.
 
-An ideal $I$ of $A$ is said to be \emph{nilpotent}
-if $I^m=\{0\}$ for some $m$, that is 
+An ideal $I$ of $A$ is said to be \emph{nilpotent}\index{Ideal!nilpotent} 
+if $I^m=\{0\}$ for some $m$, that is, if  
 $x_1\cdots x_m=0$ for all $x_1,\dots,x_m\in I$. 
 One proves that the Jacobson radical of $A$ 
 contains every nilpotent ideal of $A$. An important
@@ -140,7 +143,7 @@ Prove that $\C[C_n]\simeq \C[X]/(X^n-1)$.
     \]
     for all $\alpha,\beta\in\Fun(G,\C)$, $x\in G$ 
     and $\lambda\in\C$. It is an algebra
-    with the \emph{convolution product} 
+    with the \emph{convolution product}\index{Convolution product}  
     \[
     (\alpha*\beta)(x)=\sum_{y\in G}\alpha(xy^{-1})\beta(y).
     \]
@@ -156,8 +159,8 @@ Prove that $\C[C_n]\simeq \C[X]/(X^n-1)$.
         \item 
         The set $\{\delta_x:x\in G\}$ is a basis
         of $\Fun(G,\C)$. 
-        \item The map $\C[G]\to\Fun(G,\C)$, $g\mapsto\delta_g$, 
-            extends linearly to an algebra isomorphism. 
+        \item The map $G\to\Fun(G,\C)$, $g\mapsto\delta_g$, 
+        extends linearly to an algebra isomorphism. 
     \end{enumerate}
 \end{exercise}
 
@@ -179,17 +182,17 @@ We must show that every submodule $S$ of $M$ admits a complement.
 Since $S$ is a subspace of $M$, there exists a subspace $T_0$ of $M$ 
 such that $M=S\oplus T_0$ (as vector spaces). We use 
 $T_0$ to construct a submodule $T$ of $M$ that complements $S$. Since $M=S\oplus T_0$, 
-every $m\in M$ can be written uniquely as $m=s+t_0$ for some $s\in S$ and $t_0\in T$. 
+every $m\in M$ can be written uniquely as $m=s+t_0$ for some $s\in S$ and $t_0\in T_0$. 
 Let 
 \[
 p_0\colon M\to S,\quad
 p_0(m)=s,
 \]
-where $m=s+t_0$ with $s\in S$ and $t_0\in T$. 
+where $m=s+t_0$ with $s\in S$ and $t_0\in T_0$. 
 If $s\in S$, then $p_0(s)=s$. In particular, $p_0^2=p_0$, as 
 $p_0(m)\in S$. 
 
-Generally, $p_0$ is not a $\C[G]$-modules homomorphism. 
+Generally, $p_0$ is not a $\C[G]$-module homomorphism. 
 Let 
 \[
 p\colon M\to S,\quad
@@ -211,7 +214,7 @@ $s=g^{-1}\cdot (g\cdot s)=g^{-1}\cdot p_0(g\cdot s)$ and hence
 s=\frac{1}{|G|}\sum_{g\in G}g^{-1}\cdot (g\cdot s)=\frac{1}{|G|}\sum_{g\in G}g^{-1}\cdot (p_0(g\cdot s))=p(s).
 \]
 Since $p(m)\in S$ for all $m\in M$, it follows that $p^2(m)=p(m)$, so $p$ is a projector onto $S$. 
-Hence $S$ admits a complement in $M$, that is $M=S\oplus\ker(p)$.
+Hence $S$ admits a complement in $M$, that is, $M=S\oplus\ker(p)$.
 \end{proof}
 
 \begin{exercise}
@@ -219,7 +222,7 @@ Let $G=\langle g\rangle$ be the cyclic group
 of order four and $\rho_g=\begin{pmatrix}
 0&-1\\
 1&0\end{pmatrix}$. 
-Let $M=\C^{2\times 1}$ as an $\C[G]$-module with 
+Let $M=\C^{2\times 1}$ be a $\C[G]$-module with 
 \[
 g\cdot\begin{pmatrix}u\\v\end{pmatrix}
 =\begin{pmatrix}-v\\u\end{pmatrix}.
@@ -232,7 +235,7 @@ Let $G=\langle g\rangle$ be the cyclic group
 of order four and $\rho_g=\begin{pmatrix}
 0&-1\\
 1&0\end{pmatrix}$. 
-Let $M=\R^{2\times 1}$ as an $\R[G]$-module with 
+Let $M=\R^{2\times 1}$ be an $\R[G]$-module with 
 \[
 g\cdot\begin{pmatrix}u\\v\end{pmatrix}
 =\begin{pmatrix}-v\\u\end{pmatrix}.
@@ -241,7 +244,7 @@ Prove that $M$ is a simple $\R[G]$-module.
 \end{exercise}
 
 If $G$ is a finite group, 
-then $\C[G]$ is semisimple. By Artin--Wedderburn theorem, 
+then $\C[G]$ is semisimple. By the Artin--Wedderburn theorem, 
 \[
 \C[G]\simeq\prod_{i=1}^r M_{n_i}(\C),
 \]
@@ -259,12 +262,12 @@ $\C[G]$.
 % This corresponds, of course, to the \emph{trivial module}. 
 
 \begin{theorem}
-    Let $G$ be a finite group. The number of simple 
+    Let $G$ be a finite group. The number of isomorphism  classes of simple 
     modules of $\C[G]$ coincides with the number of conjugacy classes of $G$. 
 \end{theorem}
 
 \begin{proof}
-    By Artin--Wedderburn theorem, $\C[G]\simeq\prod_{i=1}^rM_{n_i}(\C)$. Thus 
+    By the Artin--Wedderburn theorem, $\C[G]\simeq\prod_{i=1}^rM_{n_i}(\C)$. Thus 
     \[
 		Z(\C[G])\simeq\prod_{i=1}^rZ(M_{n_i}(\C))\simeq\C^r.
 	\]
@@ -280,7 +283,7 @@ $\C[G]$.
 	\[
 		\sum_{g\in K}g,
 	\]
-	where $K$ is a conjugacy class of $G$. Therefore $\dim Z(\C[G])$ equals 
+	where $K$ is a conjugacy class of $G$. Why? Therefore $\dim Z(\C[G])$ equals 
 	the number of conjugacy classes of $G$.
 \end{proof}
 
@@ -300,13 +303,13 @@ In particular,
     Prove that $\C[C_4]\simeq\C^4$. 
 \end{exercise}
 
-For $n\geq1$, let $\Sym_n$ denote the symmetric group in $n$ letters. 
+For $n\geq1$, let $\Sym_n$ denote the symmetric group on $n$ letters. 
 
 \begin{example}
     The group $\Sym_3$ has three conjugacy classes:
     $\{\id\}$, $\{(12),(13),(23)\}$ and $\{(123),(132)\}$. 
-    Since $6=a^2+b^2+c^2$, it follows that 
-    $\C[G]\simeq\C\times\C\times M_2(\C)$. 
+    Since $6=a^2+b^2+c^2$ and $a,b,c\in\Z_{>0}$, it follows that 
+    $\C[\Sym_3]\simeq\C\times\C\times M_2(\C)$. 
 \end{example}    
 
 % \begin{problem}[Brauer]
@@ -323,7 +326,7 @@ For $n\geq1$, let $\Sym_n$ denote the symmetric group in $n$ letters.
 %\subsection{Some comments}
 
 There is a multiplicative version of Maschke's theorem. A group $G$ \emph{acts 
-by automorphisms} on $A$ if there is a group homomorphism 
+by automorphisms} on a group $A$ if there is a group homomorphism 
 $\lambda\colon G\to\Aut(A)$. In this case, a subgroup $B$ of $A$ is said to be 
 $G$-invariant if $\lambda_g(B)\subseteq B$ for all $g\in G$. 
 
@@ -340,9 +343,9 @@ $G$-invariant if $\lambda_g(B)\subseteq B$ for all $g\in G$.
 \begin{bonus}
 \label{xca:Maschke_multiplicative2}
     Let $p$ be a prime number and $K$ be a finite
-    group with order not divisible by $p$. Let $V$ be
-    a $p$-elementary abelian group. Assume that $K$ acts
-    by automorphism on $V$. Prove that if $U$ be a $K$-invariant subgroup of $V$, 
+    group whose order is not divisible by $p$. Let $V$ be
+    an elementary abelian $p$-group. Assume that $K$ acts
+    by automorphisms on $V$. Prove that if $U$ is a $K$-invariant subgroup of $V$, 
     there exists a $K$-invariant subgroup $N$ of $V$ 
     such that $V=U\times N$. 
 \end{bonus}
@@ -350,22 +353,23 @@ $G$-invariant if $\lambda_g(B)\subseteq B$ for all $g\in G$.
 
 \subsection{Representations}
 
-Unless we state differently, we will always work
+Unless otherwise stated, we will always work
 with finite groups. All our vector spaces will
 be complex vector spaces. 
 
 \begin{definition}
 \index{Representation}
+\index{Representation!degree}
     Let $G$ be a finite group. A \emph{representation}
     of $G$ is a group homomorphism $\rho\colon G\to\GL(V)$, where
     $V$ is a finite-dimensional vector space. The \emph{degree} (or dimension) 
     of the representation is the integer $\deg\rho=\dim V$. 
 \end{definition}
 
-\index{Matrix representation}
+\index{Representation!matrix}
 Let $G\to\GL(V)$ be a representation. 
 If we fix a basis of $V$, then we obtain
-a \emph{matrix representation} of $G$, that is a 
+a \emph{matrix representation} of $G$, that is, a 
 group homomorphism 
 \[
 \rho\colon G\to\GL(V)\simeq\GL_n(\C),
@@ -376,7 +380,7 @@ where
 $n=\dim V$. 
 
 \begin{example}
-Since $\Sym_3=\langle (12),(123)\rangle$, the map $\rho\colon \Sym_3\to\GL_3(\C)$,
+$\Sym_3=\langle (12),(123)\rangle$. The map $\rho\colon \Sym_3\to\GL_3(\C)$,
 \[
 (12)\mapsto\begin{pmatrix}
 0 & 1 & 0\\
@@ -389,7 +393,7 @@ Since $\Sym_3=\langle (12),(123)\rangle$, the map $\rho\colon \Sym_3\to\GL_3(\C)
 0 & 1 & 0
 \end{pmatrix},
 \] 
-is a representation of $\Sym_3$. 
+is a representation of $\Sym_3$. These are permutation matrices arising from the natural action.
 \end{example}
 
 \begin{example}
@@ -457,30 +461,32 @@ is a representation of $G$.
 \end{example}
 
 \begin{example}
+  \index{Representation!permutation}
   Let $G$ be a finite group that acts on a finite set $X$. 
-  Let $V=\C X$ the complex vector space with basis $\{x:x\in
+  Let $V=\C X$ be the complex vector space with basis $\{x:x\in
   X\}$. The map 
   \[
 	\rho\colon G\to\GL(V),\quad
 	\rho_g\left(\sum_{x\in X}\lambda_x x\right)
-	=\sum_{x\in X}\lambda_x\rho_g(x)
+	=\sum_{x\in X}\lambda_x(g\cdot x)
 	=\sum_{x\in X}\lambda_{g^{-1}\cdot x}x, 
   \]
   is a representation of degree $|X|$.
 \end{example}
 
 \begin{example}
-\index{Trivial!representation}
-\index{Trivial!module}
+\index{Representation!trivial}
+\index{Module!trivial}
     The map $\rho\colon G\to\C^{\times}$, $g\mapsto 1$, 
-    is a representation, that is $\C$ is a $\C[G]$-module with
+    is a representation. In other words, $\C$ is a $\C[G]$-module with
     $g\cdot \lambda=\lambda$ for all $g\in G$ 
-    and $\lambda\in\C^{\times}$. This representation 
+    and $\lambda\in\C$. This representation 
     is known 
     as the \emph{trivial representation}. 
 \end{example}
 
 \begin{example}
+    \index{Representation!sign}
     The map $\sgn\colon\Sym_n\to\GL_1(\C)=\C^{\times}$ is a representation of $\Sym_n$.
 \end{example}
 
@@ -495,11 +501,13 @@ then $V$ is a $\C[G]$-module with
 \[
 \left(\sum_{g\in G}\lambda_gg\right)\cdot v=\sum_{g\in G}\lambda_g\rho_g(v).
 \]
-Conversely, if $V$ is a $\C[G]$-module, then
+Conversely, if $V$ is a finite-dimensional $\C[G]$-module, then
 $\rho\colon G\to\GL(V)$, $\rho_g\colon V\to V$, $v\mapsto g\cdot v$, 
 is a representation. 
 
-This bijection between representations of groups and modules over group algebras allows us to construct a dictionary between concepts in the language of representations and that of modules. Both languages are useful, so depending on our convenience, we will use one or the other.
+This bijection between representations of groups and modules over group algebras allows us to construct a dictionary between concepts in the language of representations and that of modules. 
+Both languages are useful, so we will use whichever
+is more convenient.
 
 \begin{exercise}
     Let $G$ be a finite group and 
@@ -511,7 +519,7 @@ The previous exercise uses properties of the minimal polynomial. We will
 see a different proof later. 
 
 \begin{definition}
-\index{Equivalent representations}
+\index{Representation!equivalent}
 Let $G$ be a group and $\phi\colon G\to\GL(V)$ and $\psi\colon G\to\GL(W)$ be representations of $G$. 
 We say that $\phi$ and $\psi$ are \emph{equivalent} if 
 there exists a linear isomorphism $T\colon V\to W$ such that 
@@ -553,11 +561,13 @@ and $W$ are isomorphic as $\C[G]$-modules.
 \end{exercise}
 
 \begin{definition}
+    \index{Invariant subspace}
     Let $\phi\colon G\to\GL(V)$ be a representation. A subspace 
     $W\subseteq V$ is said to be \emph{$G$-invariant} if
     $\phi_g(W)\subseteq W$ for all $g\in G$.  
 \end{definition}
 
+\index{Subrepresentation}
 Let $\rho\colon G\to\GL(V)$ be a representation. 
 If $W$ is a $G$-invariant subspace of $V$, 
 then the restriction $\rho|_W\colon G\to\GL(W)$
@@ -597,7 +607,7 @@ if and only if $V$ is simple.
 In the following example, we work over the real numbers. 
 
 \begin{example}
-Let $G=\langle g\rangle$ be the cyclic group of three elements and 
+Let $G=\langle g\rangle$ be the cyclic group of order three  and 
 \[
 \rho\colon G\to\GL(\R^3),\quad
 \rho_g(x,y,z)=(y,z,x).
