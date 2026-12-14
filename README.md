@@ -8,7 +8,16 @@ These are lecture notes for the course _Representation theory of algebras_, taug
 at Vrije Universiteit Brussel.
 
 ## PDF
+
 [Here](https://github.com/vendramin/representation/blob/main/notes.pdf) is the PDF.
+
+## Compiling
+
+- **`make`** — build notes.pdf and dyslexic.pdf
+- **`make notes`** — just build the original file
+- **`make solutions`** — build the solutions to the exercises
+- **`make dyslexic`** — just build the dyslexic version
+- **`make clean`** — remove aux/log/idx files, keep the PDFs
 
 ## License
 
