@@ -40,12 +40,12 @@ Conjugacy Classes of group A5
 
 Let us see how to obtain all conjugacy classes
 of $\Alt_5$ without computers. Let $\sigma\in\Alt_5$ and $C$ be its
-conjugacy class in $\Sym_5$. Thus $|C|=(\Sym_5:C_{\Sym_5}(\sigma))$. There are two cases to consider
+conjugacy class in $\Sym_5$. Thus $|C|=(\Sym_5:C_{\Sym_5}(\sigma))$. There are two cases to consider. 
 
 Assume first that $C_{\Sym_5}(\sigma)\not\subseteq\Alt_5$. Since $\Alt_5$ is a maximal subgroup of $\Sym_5$, it follows that 
 $\Alt_5C_{\Sym_5}(\sigma)=\Sym_5$. Using the isomorphism theorems, 
 \[
-\Sym_5/\Alt_5=\Alt_5C_{\Sym_5(\sigma)}/\Alt_5
+\Sym_5/\Alt_5=\Alt_5C_{\Sym_5}(\sigma)/\Alt_5
 \simeq C_{\Sym_5}(\sigma)/(C_{\Sym_5}(\sigma)\cap\Alt_5)
 =C_{\Sym_5}(\sigma)/C_{\Alt_5}(\sigma).
 \]
@@ -67,7 +67,7 @@ and therefore
 Thus $C$ splits into two conjugacy classes of $\Alt_5$ of equal size. 
 
 The identity permutation is central. The even permutations 
-$(12)(34)$ and $(123)$ both commutes with some odd permutation in $\Sym_5$ (e.g. 
+$(12)(34)$ and $(123)$ both commute with some odd permutation in $\Sym_5$ (e.g. 
 $[(12)(34),(34)]=[(123),(45)]=\id$). Thus these classes do not split
 in $\Alt_5$. There are twenty-four 5-cycles in $\Sym_5$. Since $24$ does not
 divide $|\Alt_5|=60$, it follows that the class of 5-cycles
@@ -139,7 +139,7 @@ and each $n_j$ divides $|G|=60$
 $n_j\in\{3,4,5,6\}$. If some $n_j=6$, say without
 loss of generality $n_3=6$, then 
 \[
-7=43-36=n_2^2+n_3^2, 
+7=43-36=n_4^2+n_5^2, 
 \]
 a contradiction. Thus $n_j\in\{3,4,5\}$ for 
 all $j\in\{3,4,5\}$. Without loss of generality, 
@@ -170,7 +170,7 @@ Note that $|Y|=\binom{5}{2}=10$. Moreover,
 this action is transitive. Let us compute 
 the character $\psi$ of the corresponding 
 $\C\Alt_5$-module and the difference 
-$\psi-\Tchar_G$ (We know $\psi$ counts
+$\psi-\Tchar_G$. (We know $\psi$ counts
 fixed points.)
 
 \bigskip 
@@ -188,9 +188,9 @@ fixed points.)
 
 The identity, of course, fixes all the ten elements
 of $Y$. The permutation 
-$(12)(34)$ fixed two two-elements subsets, namely
+$(12)(34)$ fixes two two-element subsets, namely
 $\{1,2\}$ and $\{3,4\}$. The permutation 
-$(123)$ fixes only one two-elements subset, namely
+$(123)$ fixes only one two-element subset, namely
 $\{4,5\}$. Finally, $(12345)$ and 
 $(12354)$ fix no two-element subsets. 
 
@@ -223,7 +223,7 @@ $\chi_5=\psi-\Tchar_G-\chi_2$. Then
 \bigskip 
 
 Let $K=\langle(12345)\rangle$ and 
-$\eta\in\Irr(K)$ be such that $\eta((12345))=\zeta$, where
+$\eta\in\Irr(K)$ be such that $\eta((12345))=\zeta^2$, where
 $\zeta=\exp(2\pi i/5)$ is a primitive $5$-th root of one. We can then compute 
 $\Ind_K^G\eta$. 
 
@@ -240,7 +240,7 @@ $\Ind_K^G\eta$.
 \bigskip 
 
 Since 
-$\langle\Ind_K^G\eta,\chi_2\rangle=1=\langle\Ind_H^G\eta,\chi_5\rangle$,
+$\langle\Ind_K^G\eta,\chi_2\rangle=1=\langle\Ind_K^G\eta,\chi_5\rangle$,
 it follows that 
 \bigskip 
 \begin{center}
@@ -252,9 +252,9 @@ it follows that
          \hline 
 \end{tabular}
 \end{center}
-\bigskip 
+
 Let $\chi_3=\Ind_K^G\eta-\chi_2-\chi_5$. Then $\chi_3\in\Irr(G)$, because it is
-not the sum of three copies of the trivial character. Thus this is how our character table looks like: 
+not the sum of three copies of the trivial character. Thus this is what our character table looks like.
 \bigskip
 \begin{center}
         \begin{tabular}{|c|ccccc|}
@@ -343,7 +343,9 @@ that
 
 \section{Mackey's theorem}
 
-We begin with two routine exercises. 
+For $K\leq G$, $\alpha\in\cf(K)$ and $s\in G$, let
+$s\cdot\alpha\in\cf(sKs^{-1})$ be given by
+$(s\cdot\alpha)(x)=\alpha(s^{-1}xs)$. 
 
 %\begin{exercise}
 %$    Let $G$ be a finite group and $\chi\in\Char(G)$. 
@@ -408,13 +410,13 @@ with representative $g$.
     subgroups of $G$. Let $S$ be a complete set 
     of representatives of double $(H,K)$-cosets. If $\alpha\in\cf(K)$, then 
     \[
-    \Res_H^G\Ind_K^G\alpha=\sum_{s\in S}\Ind_{H\cap sKs^{-1}}^H\Res_{H\cap sKs^{-1}}^{sKs^{-1}}(s\cdot f).
+    \Res_H^G\Ind_K^G\alpha=\sum_{s\in S}\Ind_{H\cap sKs^{-1}}^H\Res_{H\cap sKs^{-1}}^{sKs^{-1}}(s\cdot\alpha).
     \]
 \end{theorem}
 
 \begin{proof}
     For $s\in S$, let $X(s)$ be a left transversal 
-    for $H\cap sKs^{-1}$ on $H$. Then 
+    for $H\cap sKs^{-1}$ in $H$. Then 
     \[
     H=\bigcup_{x\in X(s)}x(H\cap sKs^{-1}),
     \]
@@ -460,7 +462,7 @@ with representative $g$.
         &=\sum_{s\in S}\sum_{t\in T(s)}\alpha^0(t^{-1}ht)\\
         &=\sum_{s\in S}\sum_{x\in X(s)}\alpha^0(s^{-1}x^{-1}hxs)\\
         &=\sum_{s\in S}\sum_{\substack{x\in X(s)\\x^{-1}hx\in sKs^{-1}}}(s\cdot \alpha)(x^{-1}hx)\\
-        &=\sum_{s\in S}\sum_{\substack{x\in X(s)\\x^{-1}hx\in H\cap sKs^{-1}}}\Res_{H\cap sKs^{-1}}^{sKs^{-1}}(s\cdot \alpha)(\underbrace{x^{-1}hx)}_{\in H\cap sKs^{-1}}\\
+        &=\sum_{s\in S}\sum_{\substack{x\in X(s)\\x^{-1}hx\in H\cap sKs^{-1}}}\Res_{H\cap sKs^{-1}}^{sKs^{-1}}(s\cdot \alpha)(\underbrace{x^{-1}hx}_{\in H\cap sKs^{-1}})\\
         &=\sum_{s\in S}\Ind_{H\cap sKs^{-1}}^H\Res_{H\cap sKs^{-1}}^{sKs^{-1}}(s\cdot \alpha)(h).\qedhere 
     \end{align*}
 \end{proof}
@@ -473,6 +475,8 @@ Then $\Ind_H^G\chi\in\Irr(G)$ if and only if $\chi\in\Irr(H)$ and $\Res_{H\cap s
 $\Res_{H\cap sHs^{-1}}^{sHs^{-1}}(s\cdot\chi)$ are disjoint for all $s\not\in H$. 
 \end{theorem}
 \begin{proof}
+    If $\chi=0$, both sides are false.
+Thus we may assume that $\chi\ne0$. 
     Let $S$ be a complete set of representatives of $(H,H)$-double cosets. Without loss of generality, 
     we may assume that $1\in S$. Note that if $s=1$, then 
     $H\cap sHs^{-1}=H$ and $s\cdot\chi=\chi$. By Mackey's theorem, 
@@ -522,12 +526,14 @@ Theorem~\ref{thm:Mackey_irreducibility} takes a particularly elegant form when t
     \[
     \chi\colon H\to\C^{\times},\quad\begin{pmatrix}1&b\\0&1\end{pmatrix}\mapsto \exp(2\pi ib/p).
     \]
-    Then $\chi$ is a group homomorphism. For each $a\in\Z/p\setminus\{0,1\}$, let $s(a)=\begin{pmatrix}a&0\\0&1\end{pmatrix}$. Then 
+    Then $\chi$ is a group homomorphism. For each $a\in\Z/p\setminus\{0,1\}$, let $s(a)=\begin{pmatrix}a&0\\0&1\end{pmatrix}$. Then, for $b\ne0$, 
     \[
     (s(a)\cdot\chi)\begin{pmatrix}1&b\\0&1\end{pmatrix}=\chi\begin{pmatrix}1&a^{-1}b\\0&1\end{pmatrix}=\exp(2\pi ia^{-1}b/p)
     \ne \exp(2\pi ib/p).
     \]
-    Hence $s(a)\cdot\chi\ne\chi$ for all $a\in\Z/p\setminus\{0,1\}$. By Exercise~\ref{xca:Mackey}, 
+    Hence $s(a)\cdot\chi\ne\chi$ for all $a\in\Z/p\setminus\{0,1\}$. Since every $s\notin H$ is of the form $s(a)h$ with $h\in H$
+and $h\cdot\chi=\chi$, it follows that
+$s\cdot\chi=s(a)\cdot\chi\ne\chi$. By Exercise~\ref{xca:Mackey}, 
     $\Ind_H^G\chi\in\Irr(G)$ and 
     \[
     \deg\Ind_H^G\chi=(\Ind_H^G\chi)(1)=(G:H)\chi(1)=p-1.
