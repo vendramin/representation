@@ -563,6 +563,10 @@ One important property is the following:
 Let $G$ be a finite group, $H$ be a subgroup of $G$, and $\chi \in \Char(G)$. Prove that $\Res_H^G\chi \in \Char(H)$.
 \end{exercise}
 
+Let $H$ be a subgroup of $G$. If $V$ is a $\C[G]$-module,
+we write $\Res_H^GV$ for $V$ considered as a $\C[H]$-module
+by restricting the action of $G$ to $H$.
+
 The restriction of an irreducible representation
 does not need to be irreducible: 
 
@@ -675,13 +679,36 @@ trivial character of $G$.
 \end{exercise}
 
 \begin{exercise}
-\label{xca:induction_G/H}
-    Let $G$ be a finite group, $H$ be a 
-    subgroup of $G$. Prove that
-    $\Ind_H^G\Tchar_H$ is the character of the
-    representation induced by the action of $G$ on $G/H$ by left multiplication. 
+  \label{xca:induction_G/H}
+  Let $G$ be a finite group, $H$ be a 
+  subgroup of $G$. Prove that
+  $\Ind_H^G\Tchar_H$ is the character of the
+  representation induced by the action of $G$ on $G/H$ by left multiplication. 
+  Let $g\in G$ and $C$ be the conjugacy class of $g$ in $G$.
+  Prove that
+  \[
+    (\Ind_H^G\Tchar_H)(g)=(G:H)\frac{|C\cap H|}{|C|}.
+  \]
 \end{exercise}
 
+\begin{bonus}
+    Let $G=\Sym_6$ and let
+    \begin{align*}
+        H&=\langle (12)(34),(13)(24)\rangle,\\
+        K&=\langle (12)(34),(12)(56)\rangle.
+    \end{align*}
+    Prove that $H$ and $K$ are not conjugate in $G$ and that
+    \[
+    \Ind_H^G\Tchar_H=\Ind_K^G\Tchar_K.
+    \]
+\end{bonus}
+
+\index{Transversal!left}
+Recall that $t_1,\dots,t_m$ form a \emph{left transversal}
+of $H$ in $G$ if each $g\in G$ can be written uniquely as
+$g=t_i h$ with $i\in\{1,\dots,m\}$ and $h\in H$.
+For example, if $G=\Sym_3$ and $H=\langle (12)\rangle$,
+then $\id,(123),(132)$ form a left transversal of $H$ in $G$.
 
 The following exercise shows that the induction of a character yields a character; in fact, it demonstrates even more.
 
@@ -705,6 +732,12 @@ The following exercise shows that the induction of a character yields a characte
     \]
     is a representation with character $\Ind_H^G\chi$. 
 \end{exercise}
+
+In the previous exercise, let $g\in G$ and fix $j\in\{1,\dots,m\}$.
+Write $gt_j=t_ih$ with $h\in H$. Then the $(i,j)$-block is
+$\rho_h$ and all the other blocks in the $j$-th block column
+are zero. Since $i=j$ if and only if $gt_jH=t_jH$, to compute
+the trace we only need to consider those cosets fixed by $g$.
 
 Let us show an easy application of Exercise~\ref{xca:induced_representations}. 
 
@@ -820,15 +853,44 @@ Before proving that the induction of a character is a character, we  mention the
     \]
 \end{proof}
 
-
+Let $G$ be a finite group and $H$ be a subgroup of $G$.
+Write $\Irr(H)=\{\phi_1,\dots,\phi_l\}$ and
+$\Irr(G)=\{\chi_1,\dots,\chi_k\}$. By Frobenius' reciprocity,
+\[
+c_{ij}=\langle\Ind_H^G\phi_i,\chi_j\rangle
+=\langle\phi_i,\Res_H^G\chi_j\rangle.
+\]
+\index{Induction--restriction matrix}
+The matrix $(c_{ij})\in\Z^{l\times k}$ is called the
+\emph{induction--restriction matrix}. Its $i$-th row gives
+the decomposition of $\Ind_H^G\phi_i$ into irreducible characters
+of $G$ and its $j$-th column gives the decomposition of
+$\Res_H^G\chi_j$ into irreducible characters of $H$.
 
 \begin{exercise}
 \label{xca:induction_S3}
-    Let $G=\Sym_3$ and $H=\langle (12)\rangle$. 
-    Let $\varphi=\sgn|_H$ be the restriction of the sign homomorphism 
-    to the subgroup $H$. Compute 
-    $\Ind_H^G\varphi$. 
+    Let $G=\Sym_3$ and $H=\langle (12)\rangle$.
+    Let $\varphi=\sgn|_H$ be the restriction of the sign homomorphism
+    to the subgroup $H$. Compute the induction--restriction matrix
+    using $\Tchar_H,\varphi$ in this order and the ordering of
+    Table~\ref{tab:S3}. Use the matrix to compute
+    $\Ind_H^G\Tchar_H$ and $\Ind_H^G\varphi$.
 \end{exercise}
+
+% The rows are (1,0,1) and (0,1,1). Thus the induced characters are
+% \chi_1+\chi_3 and \chi_2+\chi_3, respectively.
+
+\begin{bonus}
+    Let $G$ be a finite group and $H$ be a subgroup of $G$.
+    Prove that the rank of the induction--restriction matrix
+    is equal to the number of conjugacy classes of $G$ that
+    intersect $H$.
+\end{bonus}
+
+% Compute the rank of restriction using two bases of the space of
+% class functions of G, the irreducible characters and the indicator
+% functions of the conjugacy classes. The non-zero restrictions of
+% the latter have pairwise disjoint supports.
 
 There are some useful properties that are easy to show. 
 
@@ -863,6 +925,42 @@ There are some useful properties that are easy to show.
     for all $\alpha\in\cf(H)$.
 \end{exercise}
 
+
+\begin{bonus}
+    Let $G$ be a finite group, $H$ be a subgroup of $G$ and
+    $V$ be a $\C[H]$-module. Let $W$ be the subspace of
+    $\C[G]\otimes V$ spanned by the elements
+    \[
+    gh\otimes v-g\otimes(h\cdot v),
+    \quad g\in G,\ h\in H,\ v\in V.
+    \]
+    We write
+    \[
+    \Ind_H^GV=\C[G]\otimes_{\C[H]}V=(\C[G]\otimes V)/W.
+    \]
+    \begin{enumerate}
+        \item Prove that $\Ind_H^GV$ is a $\C[G]$-module with
+        \[
+        x\cdot\overline{g\otimes v}=\overline{xg\otimes v},
+        \quad x,g\in G,\ v\in V.
+        \]
+        This is the \emph{induced module} of $V$.
+        \index{Module!induced}
+        \item Let $t_1,\dots,t_m$ be a left transversal of $H$ in $G$
+        and $\{v_1,\dots,v_n\}$ be a basis of $V$. Prove that
+        \[
+        \{\overline{t_i\otimes v_j}:1\leq i\leq m,\,1\leq j\leq n\}
+        \]
+        is a basis of $\Ind_H^GV$. Ordering this basis lexicographically,
+        recover the matrices of Exercise~\ref{xca:induced_representations}.
+        \item Let $U$ be a $\C[G]$-module. Prove that the map
+        \begin{align*}
+        \Hom_G(\Ind_H^GV,U)&\to\Hom_H(V,\Res_H^GU),\\
+        f&\mapsto (v\mapsto f(\overline{1\otimes v})),
+        \end{align*}
+        is an isomorphism of vector spaces.
+    \end{enumerate}
+\end{bonus}
 
 
 % 8.1.4 de Steinberg

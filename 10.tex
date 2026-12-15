@@ -1,7 +1,6 @@
 \section{The character table of \texorpdfstring{$\Alt_5$}{A5}}
 \lecture
 
-\index{Character table!of $\Alt_5$}
 Let $G=\Alt_5$. 
 The group $G$ is a non-abelian simple group of order 60. It has five conjugacy classes, namely
 
@@ -82,7 +81,8 @@ By Corollary~\ref{cor:reciprocity},
 \[
 \left(\Ind_H^G\Tchar_H\right)(\id) = 5.
 \]
-And a direct calculation shows
+Since $H$ contains three double transpositions and eight
+3-cycles, Exercise~\ref{xca:induction_G/H} yields
 \begin{align*}
     &\left(\Ind_H^G\Tchar_H\right)((12)(34)) = 1,\\
     &\left(\Ind_H^G\Tchar_H\right)((123)) = 2,\\
@@ -193,6 +193,10 @@ $\{1,2\}$ and $\{3,4\}$. The permutation
 $(123)$ fixes only one two-element subset, namely
 $\{4,5\}$. Finally, $(12345)$ and 
 $(12354)$ fix no two-element subsets. 
+
+The reader is invited to compute $\psi$ once again using
+Exercise~\ref{xca:induction_G/H} with the stabilizer of
+$\{1,2\}$ in $G$.
 
 Now we compute 
 \[
