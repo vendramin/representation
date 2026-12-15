@@ -3,7 +3,7 @@
 We will use the following notation: if $\chi$ is a character
 of a group $G$ 
 and $C$ is a conjugacy class of $G$, then 
-$\chi(g)=\chi(xgx^{-1})$ for all $x\in G$. We write 
+$\chi(g)=\chi(xgx^{-1})$ for all $g\in C$ and $x\in G$. We write 
 $\chi(C)$ to denote the value $\chi(g)$ for any $g\in C$. 
 
 \begin{theorem}
@@ -46,8 +46,8 @@ The previous lemma could be used to give an alternative proof of the fact
 that the algebraic integers form a ring. 
 
 \begin{proof}[Proof of Theorem \ref{thm:B}]
-    Let $\varphi$ be a representation of $G$ and 
-    $\chi$ be its character. Note that $\varphi$ is irreducible. 
+    Let $\varphi$ be a representation of $G$ with
+    character $\chi$. Note that $\varphi$ is irreducible.
     Let $C_1,\dots,C_r$ be the conjugacy classes of $G$ 
     and for every $i\in\{1,\dots,r\}$ let 
     \[
@@ -111,8 +111,8 @@ that the algebraic integers form a ring.
     \]
     Hence $|X_g|=|X_h|$. 
 
-    Let $a_{ijk}$ be the number of elements 
-    $(x,y)\in C_i\times C_j$ such that $xy=g$ for some $g\in C_k$. 
+    Fix $g\in C_k$. Let $a_{ijk}$ be the number of
+    elements $(x,y)\in C_i\times C_j$ such that $xy=g$.
     Then 
     \begin{align*}
         T_iT_j & 
@@ -128,6 +128,8 @@ that the algebraic integers form a ring.
     \left(\frac{|C_j|}{\chi(1)}\chi(C_j)\right)
     =\sum_{k=1}^r a_{ijk}\left(\frac{|C_k|}{\chi(1)}\chi(C_k)\right).
     \end{equation}
+    Note that if $C_i=\{1\}$, then
+    $\frac{|C_i|}{\chi(1)}\chi(C_i)=1$.
     By the previous lemma, $x=\frac{|C_j|}{\chi(1)}\chi(C_j)\in\A$.
 \end{proof}
 
@@ -221,7 +223,7 @@ $V_1$ is a $\C[G_1]$-module, then
 $V\otimes V_1$ is a $\C[G\times G_1]$-module 
 with 
 \[
-(g,g_1)\cdot v\otimes v_1=(g\cdot v)\otimes (g_1\cdot v_1)
+(g,g_1)\cdot (v\otimes v_1)=(g\cdot v)\otimes (g_1\cdot v_1)
 \]
 for $(g,g_1)\in G\times G_1$, $v\in V$ and $v_1\in V_1$. 
 
@@ -240,8 +242,8 @@ for $(g,g_1)\in G\times G_1$, $v\in V$ and $v_1\in V_1$.
     \begin{align*}
     \langle\chi\chi_1,\chi\chi_1\rangle
     &=\frac{1}{|G\times G_1|}\sum_{(g,g_1)\in G\times G_1}(\chi\chi_1)(g,g_1)\overline{(\chi\chi_1)(g,g_1)}\\
-    &=\frac{1}{|G||G_1|}\sum_{g\in G}\sum_{g_1\in G}\chi(g)\chi_1(g_1)\overline{\chi(g)}\overline{\chi_1(g_1)}\\
-    &=\frac{1}{|G||G_1|}\sum_{g\in G}\chi(g)\overline{\chi(g)}\sum_{g_1\in G}\chi_1(g_1)\overline{\chi_1(g_1)}\\
+    &=\frac{1}{|G||G_1|}\sum_{g\in G}\sum_{g_1\in G_1}\chi(g)\chi_1(g_1)\overline{\chi(g)}\overline{\chi_1(g_1)}\\
+    &=\frac{1}{|G||G_1|}\sum_{g\in G}\chi(g)\overline{\chi(g)}\sum_{g_1\in G_1}\chi_1(g_1)\overline{\chi_1(g_1)}\\
     &=\langle\chi,\chi\rangle\langle\chi_1,\chi_1\rangle=1.\qedhere 
     \end{align*}
 \end{proof}
@@ -278,7 +280,11 @@ trick.
     (g_1,\dots,g_n)\mapsto \rho_{g_1}\otimes\cdots\otimes\rho_{g_n}.
     \]
     Then $\sigma$ is a representation. 
-    The character of $\sigma$ is $\chi^n$. By the previous lemma, 
+    The character of $\sigma$ is given by
+    \[
+    \chi_\sigma(g_1,\dots,g_n)=\chi(g_1)\cdots\chi(g_n).
+    \] 
+    By the previous lemma, 
     $\sigma$ is
     irreducible. For $z_1,\dots,z_n\in Z(G)$, we compute
     \begin{align*}   
@@ -292,7 +298,7 @@ trick.
     \]  
     Then $H$ is a central subgroup of $G^n$. Moreover, 
     $H$ acts trivially on $V^{\otimes n}$, so there exists
-    a group homomorphism $\sigma$ that makes the diagram 
+    a group homomorphism $\tau$ that makes the diagram 
     \[\begin{tikzcd}
 	{G^n} && {\GL(V^{\otimes n})} \\
 	{G^n/H}
@@ -305,7 +311,7 @@ trick.
     \tau\colon G^n/H\to\GL(V^{\otimes n}),
     \]
     is a representation 
-    of degree $\chi(1)^n$:
+    of degree $\chi(1)^n$. 
     Since $\sigma$ is irreducible, so is $\tau$. 
     By Frobenius' theorem, $\chi(1)$ divides $|G|$ 
     and $\chi(1)^n$ divides $|G^n/H|=\frac{|G|^n}{|Z(G)|^{n-1}}$. 
@@ -314,7 +320,7 @@ trick.
     |G|=\chi(1)s\quad\text{ and }\quad 
     |G|(G:Z(G))^{n-1}=\chi(1)^nr
     \]
-    for some $r,s\in\Z$. Let $a$ and $b$ be such that 
+    for some $r,s\in\Z$. Let $a,b\in\Z_{>0}$ be such that
     $\gcd(a,b)=1$ and 
     $\frac{a}{b}=\frac{(G:Z(G))}{\chi(1)}$. Then
     \[
@@ -395,7 +401,7 @@ contains only the values of the irreducible characters of the group.
 \begin{example}
 \index{Character table!of $C_4$}
 	Let $G=\langle g:g^4=1\rangle$ 
-	be the cyclic group of order four. The character table of $G$ is given by Table~\ref{tab:C4}.  Let us see how to see this calculation on the computer:
+	be the cyclic group of order four. The character table of $G$ is given by Table~\ref{tab:C4}.  Let us see how to perform this calculation with a computer: 
 % \begin{lstlisting}
 % gap> C4 := CyclicGroup(4);;                       
 % gap> T := CharacterTable(C4);;
@@ -448,7 +454,7 @@ I = RootOfUnity(4)
 		\begin{tabular}{|c|cccc|}
 			\hline 
 			& 1 & 1 & 1 & 1\tabularnewline
-			& $1$ & $g$ & $g^2$ & $g^{3}$\tabularnewline
+            & $1$ & $g^2$ & $g$ & $g^3$\tabularnewline
 			\hline 
 			$\chi_{1}$ & $1$ & $1$ & $1$ & $1$\tabularnewline
 			$\chi_{2}$ & $1$ & $1$ & $-1$ & $-1$ \tabularnewline
@@ -629,7 +635,7 @@ X.4   +   1 -1 -1  1
 % \end{exercise}
 
 \begin{example}
-	The character table of $\Sym_3$ was computed on Table~\ref{tab:S3}; see page~\pageref{tab:S3}. 
+	The character table of $\Sym_3$ was computed in Table~\ref{tab:S3}; see page~\pageref{tab:S3}. 
 	Let us recall briefly one possible way to compute this table. 
 	Degree-one characters were easy to compute. 
 	To compute the third row of the table, one possible approach is to use
@@ -781,7 +787,7 @@ we know two rows of the character table of $\Sym_4$:
 
 To find the other characters, it is useful to use the action of $\Sym_4$ on the vector space 
 	\[
-		V=\{(x_1,x_2,x_3,x_4)\in\R^4:x_1+x_2+x_3+x_4=0\},
+		V=\{(x_1,x_2,x_3,x_4)\in\C^4:x_1+x_2+x_3+x_4=0\},
 	\]
 given by 
 \[
@@ -822,30 +828,30 @@ Let \[
 	\]
     Let $\chi$ be the character of $\rho$.  
 	Then 
-	$\chi(\id)=3$, $\chi\left( (12) \right)=1$, $\chi\left( (1234) \right)=-1$. How to compute the value of $\chi$ on 3-cycles? Here is the trick: 
+	$\chi(\id)=3$, $\chi\left( (12) \right)=1$, $\chi\left( (1234) \right)=-1$. How do we compute the value of $\chi$ on 3-cycles? Here is the trick: 
     \begin{align*}
 		&\chi\left( (234) \right)=\chi\left( (12)(1234) \right)=\trace(\rho_{(12)}\rho_{(1234)})=\trace\begin{pmatrix}
-			0 & 0 & 1\\
-			0 & 1 & 0\\
-			1 & -1 & -1
+1 & 0 & 0\\
+-1 & -1 & -1\\
+0 & 1 & 0
 		\end{pmatrix}
 		=0.
 	\end{align*}
-	Similarly, to compute $\chi$ on products of two transpositions, 
+	Similarly, to compute $\chi$ on products of two disjoint transpositions, 
     we note that 
     \begin{align*}
 		&\chi\left( (13)(24) \right)=\chi\left( (1234)(1234) \right)=\trace(\rho_{(1234)}^2)=\trace\begin{pmatrix}
-			0 & 0 & 1\\
-			1 & -1 & -1\\
-			-1 & 2 & 0
+0 & 0 & 1\\
+-1 & -1 & -1\\
+1 & 0 & 0
 		\end{pmatrix}
 		=-1.
 	\end{align*}
-     Now is an easy exercise to check that this $\chi$ is irreducible:
+     Now it is an easy exercise to check that this $\chi$ is irreducible:
       \[
 	 	\langle \chi,\chi\rangle=\frac{1}{24}(3^2+6+0+6+3)=1.
 	 \]
-     Moreover, $\sgn\otimes\chi$ is also an irreducible representation:
+     Moreover, $\sgn\otimes\chi$ is also an irreducible character:
      	\[
 		\langle \sgn\otimes\chi,\sgn\otimes\chi\rangle=\frac{1}{24}(3^2+(-1)^26+(-1)^23+6)=1.
 	\]

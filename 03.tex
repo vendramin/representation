@@ -61,7 +61,6 @@ A finite subgroup of $S^1=\{z\in\C:|z|=1\}$ is cyclic.
     But we know that $S_i\simeq S_j$ if and only if $\chi_i=\chi_j$. 
 \end{proof}
 
-\label{tab:irr_S3}
 \index{Character table!of $\Sym_3$}
 With the theorem, one can construct the character table of $\Sym_3$.
 For example, this can be done using that $\langle\chi_3,\chi_3\rangle=1$ 
@@ -69,8 +68,8 @@ and that $\langle\chi_1,\chi_3\rangle=0$.
 As an exercise, verify that the character table of $\Sym_3$ is given in Table~\ref{tab:S3}.
 
     \begin{table}[h]
-    \label{tab:S3}
     \caption{The character table of $\Sym_3$.}
+    \label{tab:S3}
 		\begin{tabular}{|c|ccc|}
 			\hline
 			& $1$ & $(12)$ & $(123)$ \tabularnewline
@@ -107,7 +106,7 @@ $\alpha=\sum a_i\chi_i$, then $\alpha=\sum\langle\alpha,\chi_i\rangle\chi_i$.
     \[
     \C[G]\simeq a_1S_1\oplus\cdots\oplus a_kS_k
     \]
-    for some integers $a_1,\dots,a_k\geq0$. Let $L\colon G\to \Sym_G$, $g\mapsto L_g$, 
+    for some integers $a_1,\dots,a_k\geq0$. Let $L\colon G\to \GL(\C[G])$, $g\mapsto L_g$, 
     where $L_g(g_j)=gg_j$ for all $j$. Since the matrix of $L_g$ in the basis
     $\{g_1,\dots,g_n\}$ is
     \begin{gather*}
@@ -138,8 +137,9 @@ be the set of characters of $G$.
 \label{xca:n_irreducible}
     Let $n\in\{1,2,3\}$. Let $G$ be a finite
     group and $\alpha\in\Char(G)$. Prove that
-    $\alpha$ is the sum
-    of $n$ irreducible characters if and only if $\langle\alpha,\alpha\rangle=n$.  
+$\alpha$ is the sum of $n$ pairwise distinct
+irreducible characters if and only if
+$\langle\alpha,\alpha\rangle=n$.
 \end{exercise}
 
 We now prove \emph{Schur's second orthogonality relation}. 
@@ -179,7 +179,7 @@ We now prove \emph{Schur's second orthogonality relation}.
     &&&c_r
     \end{pmatrix}.
     \]
-    Since, in matrices, $AB=I$ implies $BA=I$, it follows that
+    Since, for square matrices, $AB=I$ implies $BA=I$, it follows that
     $I=\frac{1}{|G|}X^*XD$. Thus, using that $|G|=c_k|C_G(g_k)|$ 
     holds for all $k$, 
     \[
@@ -195,7 +195,7 @@ We now prove \emph{Schur's second orthogonality relation}.
 \label{xca:determinant_chars}
     Let $G$ be a finite group and $g_1,\dots,g_r$ be the representatives of the 
     conjugacy classes of $G$. Assume that $\Irr(G)=\{\chi_1,\dots,\chi_r\}$. Compute 
-    the determinant of the matrix $X=(\chi_j(g_i))_{1\leq i,j\leq r}$. 
+    the absolute value of the determinant of the matrix $X=(\chi_j(g_i))_{1\leq i,j\leq r}$. 
 \end{exercise}
 
 \begin{theorem}[Solomon]
@@ -219,7 +219,7 @@ We now prove \emph{Schur's second orthogonality relation}.
     in the basis $\{g_1,\dots,g_n\}$ is
     \[
     (\rho_g)_{ij}=\begin{cases}
-        1 & \text{if $g_jg=gg_i$},\\
+        1 & \text{if $g_ig=gg_j$},\\        
         0 & \text{otherwise}.
         \end{cases}
     \]
@@ -245,10 +245,10 @@ We now prove \emph{Schur's second orthogonality relation}.
     classes of $G$. Assume that $\Irr(G)=\{\chi_1,\dots,\chi_r\}$. 
     Prove that 
     \[
-        |G|\geq \sum_{i=1}^r\sum_{j=1}^r\chi_i(C_j)\in\Z_{\geq1}. 
+        |G|\geq \sum_{i=1}^r\sum_{j=1}^r\chi_i(g_j)\in\Z_{\geq1}. 
     \]
     Moreover, if 
-    $|G|=\sum_{i=1}^r\sum_{j=1}^r\chi_i(C_j)$, then 
+    $|G|=\sum_{i=1}^r\sum_{j=1}^r\chi_i(g_j)$, then 
     $G/Z(G)$ is abelian. 
 \end{exercise}
 
@@ -257,7 +257,7 @@ We now prove \emph{Schur's second orthogonality relation}.
 \begin{definition}
 \index{Algebraic integer}
 \label{def:algebraic_integer}
-    Let $\alpha\in\C$. We say that $\alpha$ is \emph{algebraic integer}
+    Let $\alpha\in\C$. We say that $\alpha$ is an \emph{algebraic integer}
     if $f(\alpha)=0$ for some monic polynomial $f\in\Z[X]$. 
 \end{definition}
 
@@ -300,7 +300,7 @@ Let $\A$ be the set of algebraic integers. Note that $\Z\subseteq\A$.
     f=X^n+a_{n-1}X^{n-1}+\cdots+a_0\in\Z[X]
     \]
     be such that $f(x)=0$. Then $x$ is an eigenvalue
-    of the companion matrix of $f$, that is the matrix
+    of the companion matrix of $f$, that is, the matrix
     \[
     C(f)=
     \begin{pmatrix}
@@ -323,7 +323,7 @@ Let $\A$ be the set of algebraic integers. Note that $\Z\subseteq\A$.
     Let $\alpha,\beta\in\A$. By the previous proposition, 
     $\alpha$ is an eigenvalue 
     of an integer matrix $A\in\Z^{n\times n}$, say
-    $Av=\alpha v$ for some $v\ne0$, 
+    $Av=\alpha v$ for some $v\ne0$, and 
     $\beta$ is an eigenvalue of an integer matrix 
     $B\in\Z^{m\times m}$, say $Bw=\beta w$ for some $w\ne0$. Then
     \[
