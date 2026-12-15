@@ -5,7 +5,7 @@
 Let $G$ be a finite group and let $p$ be a prime number dividing
 $|G|$. Write $\Syl_p(G)$ to denote the (non-empty) set of Sylow 
 $p$-subgroups of $G$. Let $P\in\Syl_p(G)$. Recall that
-    the \emph{normalizer} of $P$ is the subgroup
+the \emph{normalizer}\index{Normalizer} of $P$ is the subgroup
 \[
 N_G(P)=\{g\in G:gPg^{-1}=P\}.
 \]
@@ -74,7 +74,7 @@ function> end function;
 
 As a concrete example, let us 
 verify McKay's conjecture for the Mathieu simple group 
-$M_{11}$ of order 7920. 
+$M_{11}$\index{Mathieu group!M11@$M_{11}$} of order 7920. 
 
 \begin{lstlisting}
 > M11 := sub<Sym(11)|(1,10)(2,8)(3,11)(5,7),(1,4,7,6)(2,11,10,9)>;
@@ -202,7 +202,7 @@ number of solutions of $xy=z$ with $x\in C_i$
 and $y\in C_j$.
 
 \begin{theorem}[Burnside]
-    \index{Burnside!theorem}
+    \index{Burnside!class multiplication formula}
     Let $G$ be a finite group with conjugacy classes $C_1,\dots,C_s$. 
     Then
     \[
@@ -236,7 +236,7 @@ and $y\in C_j$.
 \end{proof}
 
 \begin{theorem}[Burnside]
-\index{Burnside!theorem}
+\index{Burnside!commutator criterion}
     Let $G$ be a finite group and $g,x\in G$. Then
     $g$ and $[x,y]$ are conjugate for some $y\in G$ if and only if
     \[
@@ -591,6 +591,7 @@ $\Fix(g)\times\Fix(g)$, as
 \end{proof}
 
 \begin{definition}
+\index{Action!2-transitive}
     Let $G$ act on a finite set $X$ with $|X|\geq2$. 
     We say that $G$ is \emph{2-transitive} on $X$ 
     if given $x,y\in X$ with $x\ne y$ and 

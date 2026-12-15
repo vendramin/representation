@@ -345,7 +345,7 @@ The following conjecture was proposed in 2018:
 Let $G$ be a finite group and $\chi_1,\dots,\chi_r$ be the irreducible characters of $G$. Without loss of generality, 
 we may assume that $\chi_1$ is the trivial character, i.e.,  $\chi_1(g)=1$ for all $g\in G$. 
 Recall that $r$ is the number of conjugacy classes of $G$. Each $\chi_j$ is constant on conjugacy classes. 
-The \emph{character table} of $G$ is presented as follows, arranging group elements and character values in a tabular format:
+The \emph{character table}\index{Character table} of $G$ is presented as follows, arranging group elements and character values in a tabular format:
 \bigskip 
 \begin{center}
 \begin{tabular}{|c|cccc|}
@@ -366,7 +366,6 @@ the size of the conjugacy class of the element $g_j$. By convention, the charact
 contains only the values of the irreducible characters of the group. 
 
 \begin{example}
-\index{Character table!of $C_n$}
     For $n\geq2$, let  
 	$G=\langle g\rangle$ be the cyclic group of order $n$. Let $\lambda$ be a primitive $n$-th root of one. For each $i$, 
     let $V_i$ be a (complex) one-dimensional vector space with basis 
@@ -383,6 +382,7 @@ contains only the values of the irreducible characters of the group.
     \begin{table}[ht]
     \caption{The character table of the cyclic group $C_n$ of order $n$.} 
     \label{tab:C_n}
+    \index{Character table!Cn@of $C_n$}
 		\begin{tabular}{|c|ccccc|}
 			\hline 
 			& 1 & 1 & 1 & $\cdots$ & 1\tabularnewline
@@ -399,7 +399,6 @@ contains only the values of the irreducible characters of the group.
 \end{example}
 
 \begin{example}
-\index{Character table!of $C_4$}
 	Let $G=\langle g:g^4=1\rangle$ 
 	be the cyclic group of order four. The character table of $G$ is given by Table~\ref{tab:C4}.  Let us see how to perform this calculation with a computer: 
 % \begin{lstlisting}
@@ -556,6 +555,7 @@ Some remarks:
 	\begin{table}[ht]
     \caption{The character table of $C_2\times C_2$.}
     \label{tab:C2xC2}
+    \index{Character table!C2xC2@of $C_2\times C_2$}
 		\begin{tabular}{|c|rrrr|}
 			\hline 
 			& 1 & 1 & 1 & 1\tabularnewline
@@ -865,7 +865,6 @@ Let \[
 		0 &= \chi_L\left( (1234) \right)=1+(-1)+3(-1)+3+2\chi_5\left( (1234) \right).
 	\end{align*}
 
-    \index{Character table!of $\Sym_4$}
     Now we are ready to compute the character table of $\Sym_4$: 
 	% Tenemos así cuatro de los cinco caracteres irreducibles de $G$. Nos falta
 	% uno, digamos $\chi_5$.  Para calcular $\chi_5$ usamos el carácter de la
@@ -879,6 +878,7 @@ Let \[
 	% de donde obtenemos los valores de $\chi_5$. Nos queda así la siguiente tabla:
     \begin{table}[ht]
     \caption{The character table of $\Sym_4$.}      
+    \index{Character table!S4@of $\Sym_4$}
 		\begin{tabular}{|c|rrrrr|}
 			\hline
             & $1$ & $6$ & $3$ & $8$ & $6$\tabularnewline
@@ -897,14 +897,14 @@ Let \[
 
 \begin{exercise}
 \label{xca:A4}
-\index{Character table!of $\Alt_4$}
+\index{Character table!A4@of $\Alt_4$}
     Compute the character table of $\Alt_4$. 
 \end{exercise}
 
 \begin{exercise}
 \label{xca:order5}
-\index{Character table!of $\D_4$}
-\index{Character table!of $Q_8$}
+\index{Character table!Q8@of $Q_8$}
+\index{Character table!D4@of $\D_4$}
     Compute the character table of a non-abelian group of order eight.
 \end{exercise}
 

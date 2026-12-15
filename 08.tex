@@ -16,19 +16,18 @@ $\chi$, the map
 \Inf_{G/N}^G\rho\colon G\to\GL(V),\quad g\mapsto \rho_{gN},
 \]
 is a representation of $G$. This representation $\Inf_{G/N}^G\rho$ of $G$ 
-is called the \emph{inflation} of the
+is called the \emph{inflation}\index{Inflation} of the
 representation $\rho$. It follows that the character $\Inf_{G/N}^G\chi$ of  
 $\Inf_{G/N}^G\rho$ is 
 \[
 (\Inf_{G/N}^G\chi)(g)=\trace((\Inf_{G/N}^G\rho)_g)=\trace\rho_{gN}=\chi(gN).
 \]
 In particular, $\chi(1)=(\Inf_{G/N}^G\chi)(1)$. The character $\Inf_{G/N}^G\chi$ is 
-also called the \emph{lifting} to $G$ of the character 
+also called the \emph{lifting}\index{Lifting of characters} to $G$ of the character 
 $\chi$ of $G/N$. 
 
 \begin{definition}
     \index{Kernel!of a character}
-    \index{Kernel!of a representation}
     Let $\chi\in\Char(G)$. The \emph{kernel} of $\chi$ is 
     the subset 
     \[
@@ -37,6 +36,7 @@ $\chi$ of $G/N$.
 \end{definition}
 
 \begin{proposition}
+\index{Kernel!of a representation}
 Let $\rho\colon G\to\GL_n(\C)$ be a representation with character $\chi$. Then 
 $\ker\chi=\ker\rho$. In particular, $\ker\chi$ is a normal subgroup of $G$. 
 \end{proposition}
@@ -280,11 +280,12 @@ we can use the character table to detect simple groups.
 \end{proof}
 
 \begin{example}
-\index{Mathieu group $M_9$}
+\index{Mathieu group!M09@$M_9$}
     If there exists a group $G$ with
     a character table 
     of the form
     \begin{center}
+    \index{Character table!M9@of $M_9$}
 		\begin{tabular}{|c|rrrrrr|}
 			\hline
 			$\chi_{1}$ & 1 & 1 & 1 & 1 & 1 & 1\tabularnewline
@@ -305,6 +306,7 @@ we can use the character table to detect simple groups.
     If there exists a group $G$ with a character table
     of the form
     \begin{center}
+    \index{Character table!PSL27@of $\PSL_2(7)$}
 		\begin{tabular}{|c|rrrrrr|}
 			\hline
 			$\chi_{1}$ & 1 & 1 & 1 & 1 & 1 & 1\tabularnewline
@@ -417,7 +419,6 @@ Using Exercise~\ref{xca:Frobenius_pq}, we can prove, for example, that every gro
 
 \begin{definition}
   \index{Frobenius!complement}
-  \index{Frobenius!kernel}
   \index{Frobenius!group}
   We say that a finite group $G$ is a 
   \emph{Frobenius group} if $G$ 
@@ -514,6 +515,7 @@ group with complement $\langle s\rangle$.
 \begin{theorem}[Frobenius]
   \label{thm:Frobenius}
   \index{Frobenius!theorem}
+  \index{Frobenius!kernel}
   Let $G$ be a Frobenius group with complement $H$. Then
   \[
 	N=\left( G\setminus\bigcup_{x\in G}xHx^{-1}\right)\cup\{1\}

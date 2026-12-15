@@ -12,7 +12,7 @@ be the set of algebraic integers.
     irreducible in $\Q[X]$, such that $f(\alpha)=0$. 
 \end{exercise}
 
-The polynomial of Exercise~\ref{xca:irreducible} is called the \emph{minimal polynomial} of $\alpha$. 
+The polynomial of Exercise~\ref{xca:irreducible} is called the \emph{minimal polynomial}\index{Minimal polynomial} of $\alpha$. 
 
 \begin{exercise}
 \label{xca:distinct}
@@ -20,9 +20,9 @@ The polynomial of Exercise~\ref{xca:irreducible} is called the \emph{minimal pol
     minimal polynomial of $\alpha$ are pairwise distinct. 
 \end{exercise}
 
-The \emph{conjugates} of $\alpha$ are the roots of the minimal polynomial of $\alpha$. 
+The \emph{conjugates}\index{Algebraic integer!conjugates} of $\alpha$ are the roots of the minimal polynomial of $\alpha$. 
 
-Recall that for an $n\times n$ matrix $A=(a_{ij})$, its \emph{norm} (more precisely, \emph{infinity-norm}) 
+Recall that for an $n\times n$ matrix $A=(a_{ij})$, its \emph{norm}\index{Matrix norm} (more precisely, \emph{infinity-norm}) 
 is defined 
 as the maximum absolute row sum of the matrix, that is 
 \[
@@ -73,7 +73,7 @@ have absolute value at most one. Then either $\alpha=0$ or $\alpha$ is a root of
         0 & 0 & \cdots & 1 & -a_{n-1}
     \end{pmatrix}\in\Z^{n\times n}
     \]
-    be the \emph{companion matrix} of $f$. The characteristic polynomial and the minimal polynomial of 
+    be the \emph{companion matrix}\index{Companion matrix} of $f$. The characteristic polynomial and the minimal polynomial of 
     the matrix $F$ are equal to $f$. Moreover, the roots of $f$ are the eigenvalues of $F$. Since 
     all the roots of $f$ are distinct, all the eigenvalues of $F$ are different. Thus 
     $F$ is diagonalizable, so there exists $P\in\GL_n(\C)$ such that $F=PDP^{-1}$, where
@@ -122,7 +122,7 @@ The \emph{derived series} of $G$ is the sequence
 G=G^{(0)}\supseteq G^{(1)}\supseteq G^{(2)}\supseteq\cdots
 \]
 Each $G^{(i)}$ is a characteristic subgroup of $G$. We say that 
-$G$ is \emph{solvable} if $G^{(n)}=\{1\}$ for some $n$.  
+$G$ is \emph{solvable}\index{Group!solvable} if $G^{(n)}=\{1\}$ for some $n$.  
 
 \begin{example}
 	Abelian groups are solvable. 
@@ -178,7 +178,7 @@ Let $\alpha,\beta\in\A$.
 For this exercise, one can use either Galois theory or the ideas used in the proof of Theorem~\ref{thm:Asubring}.
 
 \begin{theorem}[Burnside]
-	\index{Burnside!theorem}
+  \index{Burnside!theorem on coprime degrees and class sizes}
 	\label{thm:Burnside_auxiliar}
 	Let $G$ be a finite group. If $\phi\colon G\to\GL_n(\C)$ is an irreducible representation 
 	with character $\chi$ and $C$ is a conjugacy class of $G$ such that 
@@ -237,8 +237,8 @@ Why? See Exercise~\ref{xca:conjugates}.
 \end{proof}
 
 \begin{theorem}[Burnside]
-	\index{Burnside!theorem}
-    \label{thm:pq_notsimple}
+  \index{Burnside!theorem on conjugacy classes of prime power size}
+  \label{thm:pq_notsimple}
 	Let $p$ be a prime number. If $G$ is a finite group and 
 	$C$ is a conjugacy class of $G$ with $p^k>1$ elements, then $G$ 
 	is not simple.
@@ -275,8 +275,8 @@ a contradiction.
     If $\ker\phi=\{1\}$, then 
 	$g$ is a non-trivial central element, a contradiction since 
     $|C|>1$. If $\ker\phi=G$, 
-    then $\phi_g$ is the identity matrix for all $g\in G$. 
-    In particular, $\chi(g)=\trace\phi_g=n$. Let $n=\chi(1)$. Then
+    then $\phi_g$ is the identity matrix for all $g\in G$. Let $n=\chi(1)$. 
+    In particular, $\chi(g)=\trace\phi_g=n$. Then
     \[
     \langle\chi,\Tchar_G\rangle=\frac{1}{|G|}\sum_{g\in G}\chi(g)
     =n.

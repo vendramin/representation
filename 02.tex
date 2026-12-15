@@ -4,7 +4,7 @@ We now describe some crucial examples of representations.
 
 \begin{example}
     Let $\rho\colon G\to\GL(V)$ and 
-    $\psi\colon G\to\GL(W)$ be representations. The \emph{direct sum} 
+    $\psi\colon G\to\GL(W)$ be representations. The \emph{direct sum}\index{Direct sum of representations} 
     $\rho\oplus\psi\colon G\to\GL(V\oplus W)$, $g\mapsto (\rho_g,\psi_g)$, 
     is a representation. This is equivalent to saying that
     the vector space $V\oplus W$ is a $\C[G]$-module with
@@ -16,7 +16,7 @@ We now describe some crucial examples of representations.
 
 Let $V$ be a vector space with basis $\{v_1,\dots,v_k\}$ and 
 $W$ be a vector space with basis $\{w_1,\dots,w_l\}$. A 
-\emph{tensor product} of $V$ and $W$ is a vector space $X$  
+\emph{tensor product}\index{Tensor product!of vector spaces} of $V$ and $W$ is a vector space $X$  
 together with a bilinear map 
 \[
 V\times W\to X,
@@ -32,7 +32,7 @@ and it is denoted by $V\otimes W$. Note that
 
 
 \begin{example}
-    Let $V$ and $W$ be $\C[G]$-modules. The \emph{tensor product}
+    Let $V$ and $W$ be $\C[G]$-modules. The \emph{tensor product}\index{Tensor product!of modules}
     $V\otimes W$
     is a $\C[G]$-module 
     with
@@ -44,7 +44,7 @@ and it is denoted by $V\otimes W$. Note that
 \end{example}
 
 Let $\rho\colon G\to\GL(V)$ and $\psi\colon G\to\GL(W)$ be representations. 
-The \emph{tensor product} of $\rho$ and $\psi$ is the representation of $G$ given by 
+The \emph{tensor product}\index{Tensor product!of representations} of $\rho$ and $\psi$ is the representation of $G$ given by 
 \begin{gather*}
 	\rho\otimes\psi\colon G\to\GL(V\otimes W),
 	\quad 
@@ -143,8 +143,9 @@ will be finite-dimensional.
 	is the map $\chi_\rho\colon G\to\C$, $g\mapsto\trace\rho_g$. 	
 \end{definition}
 
+\index{Character!irreducible}
 If a representation $\rho$ is irreducible, its character is said to be an 
-\emph{irreducible character}. The \emph{degree} of a character is the degree of the affording
+\emph{irreducible character}. The \emph{degree}\index{Character!degree} of a character is the degree of the affording
 representation. 
 
 \begin{example}
@@ -168,13 +169,13 @@ representation.
 -1&0
     \end{pmatrix},
 \]
-we conclude that $\chi_{(132)}=-1$. Similar calculations show
+we conclude that $\chi((132))=-1$. Similar calculations show
 that
     \[
-    \chi_{\id}=2, 
-    \quad\chi_{(12)}=\chi_{(13)}=\chi_{(23)}=0,
+    \chi(\id)=2, 
+    \quad\chi((12))=\chi((13))=\chi((23))=0,
     \quad 
-    \chi_{(123)}=\chi_{(132)}=-1.
+    \chi((123))=\chi((132))=-1.
     \]
 \end{example}
 
@@ -222,6 +223,7 @@ that
 If two representations are equivalent, their characters are equal.
 
 \begin{definition}
+\index{Class function}
 	Let $G$ be a group and 
 	$f\colon G\to\C$ be a map. Then $f$ is a \emph{class function} if
 	$f(g)=f(hgh^{-1})$ for all $g,h\in G$. 	
@@ -306,7 +308,7 @@ $\rho\colon G\to\GL(V)$ by the formula
 (\rho^*_gf)(v)=f(\rho^{-1}_gv),\quad
 g\in G,\,f\in V^*\text{ and }v\in V.
 \]  
-We claim that the character of the dual representation is then 
+We claim that the character of the \emph{dual representation}\index{Representation!dual} is then 
 $\overline{\chi_\rho}$. Let $\{v_1,\dots,v_n\}$ be a basis of $V$
 and $\lambda_1,\dots,\lambda_n\in\C$ be such that $\rho_gv_i=\lambda_iv_i$ for all $i\in\{1,\dots,n\}$. If $\{f_1,\dots,f_n\}$ is the dual basis of $\{v_1,\dots,v_n\}$, then 
 \[
@@ -481,6 +483,7 @@ are 0 and 1. In fact,
     \]
 \end{proof}
 
+\index{Inner product of class functions}
 One proves that 
 the operation 
 \[
@@ -540,7 +543,7 @@ defines an inner product on $\cf(G)$.
 Let $G$ be a finite group and $\Irr(G)=\{\chi_1,\dots,\chi_k\}$. 
 Note that $k$ is the number of conjugacy classes of $G$. Let 
 $g_1,\dots,g_k$ be representatives of conjugacy classes of $G$. 
-The \emph{matrix of characters} of $G$ 
+The \emph{matrix of characters}\index{Matrix of characters} of $G$ 
 is $X=(X_{ij})$, where 
 \[
 X_{ij}=\chi_i(g_j)

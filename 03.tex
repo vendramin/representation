@@ -19,6 +19,7 @@ $f-\lambda\id\colon S\to S$ is not invertible. By Schur's lemma,
 $f-\lambda\id=0$ and hence $f=\lambda\id$. 
 
 \begin{definition}
+\index{Representation!faithful}
     Let $G$ be a group. 
     A representation $\rho\colon G\to\GL(V)$ is said
     to be \emph{faithful} if $\rho$ is injective. 
@@ -39,6 +40,7 @@ A finite subgroup of $S^1=\{z\in\C:|z|=1\}$ is cyclic.
 \begin{theorem}[Schur]
 \index{First orthogonality relation}
 \index{Orthogonality relations}
+\index{Schur!orthogonality relations}
     Let $G$ be a finite group and $\chi,\psi\in\Irr(G)$. Then
     \[
     \langle\chi,\psi\rangle=\begin{cases}
@@ -61,7 +63,6 @@ A finite subgroup of $S^1=\{z\in\C:|z|=1\}$ is cyclic.
     But we know that $S_i\simeq S_j$ if and only if $\chi_i=\chi_j$. 
 \end{proof}
 
-\index{Character table!of $\Sym_3$}
 With the theorem, one can construct the character table of $\Sym_3$.
 For example, this can be done using that $\langle\chi_3,\chi_3\rangle=1$ 
 and that $\langle\chi_1,\chi_3\rangle=0$. 
@@ -70,6 +71,7 @@ As an exercise, verify that the character table of $\Sym_3$ is given in Table~\r
     \begin{table}[h]
     \caption{The character table of $\Sym_3$.}
     \label{tab:S3}
+    \index{Character table!S3@of $\Sym_3$}
 		\begin{tabular}{|c|ccc|}
 			\hline
 			& $1$ & $(12)$ & $(123)$ \tabularnewline
@@ -92,6 +94,7 @@ $\alpha=\sum a_i\chi_i$, then $\alpha=\sum\langle\alpha,\chi_i\rangle\chi_i$.
 
 \begin{theorem}
 \label{thm:regular}
+\index{Representation!left regular}
     Let $G$ be a finite group and $S_1,\dots,S_k$ be the simples of $\C[G]$. 
     Then the left regular $\C[G]$-module decomposes as 
     \[
@@ -147,6 +150,7 @@ We now prove \emph{Schur's second orthogonality relation}.
 \begin{theorem}[Schur]
 \index{Second orthogonality relation}
 \index{Orthogonality relations}
+\index{Schur!orthogonality relations}
 \label{thm:Schur_2nd_orthogonality}
     Let $G$ be a finite group and $g,h\in G$. 
     Then
@@ -300,7 +304,7 @@ Let $\A$ be the set of algebraic integers. Note that $\Z\subseteq\A$.
     f=X^n+a_{n-1}X^{n-1}+\cdots+a_0\in\Z[X]
     \]
     be such that $f(x)=0$. Then $x$ is an eigenvalue
-    of the companion matrix of $f$, that is, the matrix
+    of the companion matrix\index{Companion matrix} of $f$, that is, the matrix
     \[
     C(f)=
     \begin{pmatrix}

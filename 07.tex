@@ -1,8 +1,6 @@
 \section{The Brauer--Fowler theorem}
 \lecture
 
-\index{Symmetric}
-\index{Antisymmetric}
 Let $\rho\colon G\to\GL(V)$ 
 be a representation with character $\chi$. The $\C[G]$-module $V\otimes V$ 
 has character $\chi^2$. Let 
@@ -23,10 +21,10 @@ $T$ is a homomorphism of $\C[G]$-modules, as
 T(g\cdot (v\otimes w))=T((g\cdot v)\otimes (g\cdot w))=(g\cdot w)\otimes (g\cdot v)=g\cdot T(v\otimes w)
 \]
 for all $g\in G$ and $v,w\in V$. 
-In particular, the \emph{symmetric part} 
+In particular, the \emph{symmetric part}\index{Symmetric part of a tensor square} 
 \begin{gather*}
 S(V\otimes V)=\{x\in V\otimes V:T(x)=x\}
-\shortintertext{and the \emph{antisymmetric} part}
+\shortintertext{and the \emph{antisymmetric} part}\index{Antisymmetric part of a tensor square}
 A(V\otimes V)=\{x\in V\otimes V:T(x)=-x\}
 \end{gather*}
 of $V\otimes V$ are both  
@@ -314,8 +312,7 @@ As an exercise, a simple application:
     $G\simeq\Z/2$. 
 \end{exercise}
 
-\section{The character table of $\Sym_5$}
-\index{Character table!of $\Sym_5$}
+\section{The character table of \texorpdfstring{$\Sym_5$}{S5}}
 Let $G=\Sym_5$. The conjugacy classes 
 of $G$ are given in the following table:
 
@@ -465,6 +462,7 @@ it follows that $\xi\in\Irr(G)$. We have found the character table of $G$.
 
 \begin{table}[h]
     \caption{The character table of $\Sym_5$.}
+    \index{Character table!S5@of $\Sym_5$}
     \begin{tabular}{|c|ccccccc|}
         \hline 
         & $1$ & $10$ & $20$ & $15$ & $30$ & $20$ & $24$ \\
@@ -541,6 +539,7 @@ it follows that $\xi\in\Irr(G)$. We have found the character table of $G$.
 \section{Restriction of characters}
 
 \begin{definition}
+\index{Restriction of characters}
     Let $G$ be a finite group and $f\colon G\to\C$ be
     a map. For a subgroup $H$ of $G$, the \emph{restriction}
     of $f$ to $H$ is the map 
@@ -646,6 +645,7 @@ It is an exercise to prove that
 the map $f\mapsto f^0$ is linear. 
 
 \begin{definition}
+\index{Induction of characters}
     Let $G$ be a finite group and $H$ be a subgroup of $G$. Let
     $f\colon H\to\C$ be
     a map. The \emph{induction}
@@ -687,6 +687,7 @@ The following exercise shows that the induction of a character yields a characte
 
 \begin{exercise}
     \label{xca:induced_representations}
+    \index{Representation!induced}
     Let $H$ be a subgroup of $G$ and 
     $t_1,\dots,t_m$ be a left transversal of $H$ in $G$. For a representation $\rho\colon H\to\GL_n(\C)$ with character $\chi$ 
     and $x\in G$, let 
@@ -842,6 +843,7 @@ There are some useful properties that are easy to show.
 
 \begin{exercise}[Transitivity of induction]
 \label{xca:transitivity_induction}
+\index{Induction of characters!transitivity}
     Let $G$ be a finite group, $H\subseteq K$ be 
     subgroups of $G$ and $a\in\cf(H)$. 
     Prove that 
