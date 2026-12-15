@@ -17,10 +17,10 @@ and $\theta\in\Irr(N)$. The set
 \[
 I_G(\theta)=\{g\in G:g\cdot\theta=\theta\}
 \]
-is a subgroup of $G$ and is called \emph{inertia subgroup} of $\theta$ in $G$. Note that the inertia
-subgroup is the stabilizer of the action of $G$ 
+is a subgroup of $G$ and is called the \emph{inertia subgroup} of $\theta$ in $G$. Note that the inertia
+subgroup is the stabilizer of $\theta$ under the action
 on characters by conjugation (see 
-of Exercise~\ref{xca:conjugate_chars1}). In particular, 
+Exercise~\ref{xca:conjugate_chars1}). In particular, 
 $\theta$ has 
 $(G:I_G(\theta))$ conjugates. 
 
@@ -51,7 +51,7 @@ $(G:I_G(\theta))$ conjugates.
     \[
     \Res_N^G\chi=e(\theta_1+\cdots+\theta_t)+\eta
     \]
-    for some $\eta=0$ or $\eta\in\Char(N)$, we prove that $\eta=0$ to conclude the theorem. Since 
+    for some $\eta=0$ or $\eta\in\Char(N)$. We prove that $\eta=0$ to conclude the theorem. Since 
     \[
     e=\langle\Res_N^G\chi,\theta\rangle = \langle\Res_N^G\chi,\theta_j\rangle
     =\langle e(\theta_1+\cdots+\theta_t)+\eta,\theta_j\rangle
@@ -74,7 +74,7 @@ $(G:I_G(\theta))$ conjugates.
     it follows that $\langle\chi,\lambda\rangle=0$.
 
     \begin{claim}
-        $\Res_N^G\Ind_N^G\theta=(I_G(G):N)\sum_{i=1}^t\theta_i$.
+        $\Res_N^G\Ind_N^G\theta=(I_G(\theta):N)\sum_{i=1}^t\theta_i$.
     \end{claim}
 
     Let $n\in N$. For $i\in\{1,\dots,t\}$ let 
@@ -86,8 +86,8 @@ $(G:I_G(\theta))$ conjugates.
         (\Ind_N^G\theta)(n) &= \frac{1}{|N|}\sum_{x\in G}\theta^0(x^{-1}nx)\\
         &=\frac{1}{|N|}\sum_{x\in G}(x\cdot\theta)(n)\\
         &=\frac{1}{|N|}\sum_{i=1}^t\sum_{g\in I_G(\theta)}(x_i\cdot (g\cdot\theta))(n)\\
-        &=\frac{1}{|N|}\sum_{i=1}^t|I_G(G)|(x_i\cdot \theta)(n)\\
-        &=(I_G(G):N)\sum_{i=1}^t\theta_i(n), 
+        &=\frac{1}{|N|}\sum_{i=1}^t|I_G(\theta)|(x_i\cdot \theta)(n)\\
+        &=(I_G(\theta):N)\sum_{i=1}^t\theta_i(n), 
     \end{align*}
     where we have used that $n\in N$ and $N$ is normal in $G$ (because $x^{-1}nx\in N$ if and only if
     $n\in xNx^{-1}=N$). 
@@ -95,7 +95,7 @@ $(G:I_G(\theta))$ conjugates.
     \bigskip 
     Therefore 
     \begin{align*}
-        (I_G(G):N)(\theta_1+\cdots+\theta_t)
+        (I_G(\theta):N)(\theta_1+\cdots+\theta_t)
         &=\Res_N^G\Ind_N^G\theta\\
         &=\Res_N^G(e\chi+\lambda)\\
         &=e\Res_N^G\chi+\Res_N^G\lambda\\
@@ -103,7 +103,7 @@ $(G:I_G(\theta))$ conjugates.
     \end{align*}
     Taking inner product against $\eta$,  
     \[
-    (I_G(G):N)\sum_{i=1}^t\langle\theta_i,\eta\rangle 
+    (I_G(\theta):N)\sum_{i=1}^t\langle\theta_i,\eta\rangle 
     =e^2\sum_{i=1}^t\langle\theta_i,\eta\rangle+e\langle\eta,\eta\rangle+\langle\Res_N^G\lambda,\eta\rangle. 
     \]
     Since $\langle\theta_i,\eta\rangle=0$ for all $i\in\{1,\dots,t\}$, 
@@ -179,7 +179,7 @@ The integer $e$ in Theorem~\ref{thm:Clifford} is known as the \emph{ramification
     \{\chi\in\Irr(G):\langle\Res_N^G\chi,\theta\rangle>0\},\quad 
     \psi\mapsto\Ind_I^G\psi,
     \]
-    is bijective. Moreover, if $\psi$ is a constituent of $\Res_N^I\theta$, then 
+    is bijective. Moreover, if $\psi$ corresponds to $\chi$, then 
     $\langle\Res_N^I\psi,\theta\rangle=\langle\Res_N^G\chi,\theta\rangle$. 
 \end{theorem}
 
@@ -187,7 +187,7 @@ The integer $e$ in Theorem~\ref{thm:Clifford} is known as the \emph{ramification
     There are several things to prove. 
 
     \begin{claim}
-        The map is $\psi\mapsto\Ind_I^G\psi$ well-defined. 
+        The map $\psi\mapsto\Ind_I^G\psi$ is well-defined.
     \end{claim}
 
     Let $\psi\in\Irr(I)$ be such that $e=\langle\Res_N^I\psi,\theta\rangle>0$ and 
@@ -235,7 +235,7 @@ The integer $e$ in Theorem~\ref{thm:Clifford} is known as the \emph{ramification
     it follows that $\Ind_I^G\psi=\chi$. 
 
     \begin{claim}
-        The map is $\psi\mapsto\Ind_I^G\psi$ is injective. 
+        The map $\psi\mapsto\Ind_I^G\psi$ is injective. 
     \end{claim}
 
     Let $\psi_1\in\Irr(I)$ and $\psi_2\in\Irr(I)$ 
@@ -245,8 +245,7 @@ The integer $e$ in Theorem~\ref{thm:Clifford} is known as the \emph{ramification
     We want to prove that $\psi_1=\psi_2$. 
     
     Suppose $\psi_1\ne\psi_2$. 
-    We know that $\psi_1$ and $\psi_2$ from the first claim that
-    are constituents
+    We know from the first claim that $\psi_1$ and $\psi_2$ are constituents
     of $\Res_I^G\chi$, that is 
     \[
     \Res_I^G\chi=\psi_1+\psi_2+\xi 
@@ -278,7 +277,7 @@ The integer $e$ in Theorem~\ref{thm:Clifford} is known as the \emph{ramification
     This implies that $\langle\Res_N^G\chi,\theta\rangle=0$, a contradiction. 
 
     \begin{claim}
-        The map is $\psi\mapsto\Ind_I^G\psi$ is surjective. 
+        The map $\psi\mapsto\Ind_I^G\psi$ is surjective. 
     \end{claim}
 
     Let $\chi\in\Irr(G)$ be such that 
@@ -374,7 +373,7 @@ upper central series of the group $G$.
 \index{It\^o theorem}
 \label{thm:Ito}
 Let $G$ be a finite group and $\chi\in\Irr(G)$. Then 
-$\chi(1)$ divides $(G:A)$ for all normal abelian subgroup $A$ of $G$.  
+$\chi(1)$ divides $(G:A)$ for every normal abelian subgroup $A$ of $G$.  
 \end{theorem}
 
 \begin{proof}
@@ -390,7 +389,7 @@ $\chi(1)$ divides $(G:A)$ for all normal abelian subgroup $A$ of $G$.
     
     We claim that $A\subseteq Z(\psi)$. In fact, if $a\in A$, then 
     \[
-    |\psi(a)|=|\Res_A^I\psi(a)|=|e\theta(a)|=e|\theta(a)|=e1=e=\psi(1).
+    |\psi(a)|=|\Res_A^I\psi(a)|=|e\theta(a)|=e|\theta(a)|=e=\psi(1).
     \]
     By Lagrange's theorem, $|A|$ divides $|Z(\psi)|$. Thus $(I:Z(\psi))$ divides $(I:A)$. 
 

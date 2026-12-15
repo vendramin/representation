@@ -9,7 +9,7 @@ be the set of algebraic integers.
 \begin{exercise}
     \label{xca:irreducible}
     Let $\alpha\in\A$. Prove that there exists a monic polynomial $f\in\Z[X]$, 
-    irreducible $f\in\Q[X]$ such that $f(\alpha)=0$. 
+    irreducible in $\Q[X]$, such that $f(\alpha)=0$. 
 \end{exercise}
 
 The polynomial of Exercise~\ref{xca:irreducible} is called the \emph{minimal polynomial} of $\alpha$. 
@@ -156,7 +156,7 @@ For $n\geq5$, the group $\Alt_n$ is not solvable.
 	\end{enumerate}
 \end{exercise}
 
-For $n\geq5$, the group $\Sym_5$ is not solvable. 
+For $n\geq5$, the group $\Sym_n$ is not solvable. 
 
 \begin{exercise}
 \label{xca:pgroups_solvable}
@@ -168,10 +168,11 @@ Exercises~\ref{xca:solvable} and~\ref{xca:pgroups_solvable} may be omitted if th
 
 \begin{exercise}
 \label{xca:conjugates}
+Let $\alpha,\beta\in\A$. 
     Prove that the conjugates of 
     a number of the form $\alpha+\beta$ are of the form
     $\alpha_1+\beta_1$, where $\alpha_1$ 
-    and $\beta_1$ are conjugate of $\alpha$ and $\beta$, respectively.  
+    and $\beta_1$ are conjugates of $\alpha$ and $\beta$, respectively.  
 \end{exercise}
 
 For this exercise, one can use either Galois theory or the ideas used in the proof of Theorem~\ref{thm:Asubring}.
@@ -179,7 +180,7 @@ For this exercise, one can use either Galois theory or the ideas used in the pro
 \begin{theorem}[Burnside]
 	\index{Burnside!theorem}
 	\label{thm:Burnside_auxiliar}
-	Let $G$ be a finite group. If $\phi\colon G\to\GL_n(\C)$ is a representation
+	Let $G$ be a finite group. If $\phi\colon G\to\GL_n(\C)$ is an irreducible representation 
 	with character $\chi$ and $C$ is a conjugacy class of $G$ such that 
 	$\gcd(|C|,n)=1$, then for every $g\in C$ either 
 	$\chi(g)=0$ or $\phi_g$ is a scalar matrix. 
@@ -216,9 +217,10 @@ For this exercise, one can use either Galois theory or the ideas used in the pro
 		a|C|\frac{\chi(g)}{n}+b\chi(g)=\frac{\chi(g)}{n}=\frac{1}{n}(\epsilon_1+\cdots+\epsilon_n)\in\A.
 	\]
     
-    Let $\alpha_1=\chi(g)/n\in\A$ and $\alpha_2,\dots,\alpha_m$ be its conjugates. Since $|\alpha_1|\leq 1$ 
-    and $\alpha_2,\dots,\alpha_m$ are conjugates of $\alpha_1$, it follows that  
-    $|\alpha_j|\leq 1$ for all $j\in\{1,\dots,n\}$. Why? (See Exercise~\ref{xca:conjugates}.)
+Let $\alpha_1=\chi(g)/n\in\A$ and
+$\alpha_2,\dots,\alpha_m$ be its other conjugates.
+Then $|\alpha_j|\leq1$ for all $j\in\{1,\dots,m\}$.
+Why? See Exercise~\ref{xca:conjugates}.
     
     By Kronecker's theorem, 
     either $\alpha_1=0$ or $\alpha_1$ is a root of one. If $\alpha_1=0$, then $\chi(g)=0$. If 
@@ -226,7 +228,7 @@ For this exercise, one can use either Galois theory or the ideas used in the pro
     \[
     1=|\alpha_1|=\frac{|\chi(g)|}{n}.
     \]
-    Thus $|\chi(g)|=n=\chi(1)$. This means that $g\in\Z(\chi)$. By Exercise~\ref{xca:center}, 
+    Thus $|\chi(g)|=n=\chi(1)$. This means that $g\in Z(\chi)$. By Exercise~\ref{xca:center}, 
     $\phi_g$ is a scalar matrix. 
 	% The previous lemma implies that there are two cases to consider: 
 	% either $\epsilon_1=\cdots=\epsilon_n$ or $\epsilon_1+\cdots+\epsilon_n=0$. In the first
@@ -253,32 +255,28 @@ For this exercise, one can use either Galois theory or the ideas used in the pro
 		&=\sum_{p\mid\chi(1)}\chi(1)\chi(g)+\sum_{p\nmid\chi(1):\chi\ne\Tchar_G}\chi(1)\chi(g)+1,
 	\end{aligned}
 	\end{equation}
-	where $\Tchar_G$ denotes the trivial representation of $G$. 
+	where $\Tchar_G$ denotes the trivial character of $G$. 
 	
-	% Look at this equation modulo $p$. If $\chi(g)=0$ for all
-	% $\chi\in\Irr(G)$
-	% such that $\chi\ne\chi_1$ and $p\nmid\chi(1)$, then
-	% \[
-	% -\frac{1}{p}=\sum\frac{\chi(1)}{p}\chi(g)\in\A\cap\Q=\Z,
-	% \]
-	% where the sum is taken over all non-trivial irreducibles
-	% of $G$ of degree divisible by $p$, a contradiction. 
-    If $\chi(g)=0$ for all
-	$\chi\in\Irr(G)$, looking at the equality modulo $p$, we
-    get $0\equiv 1\bmod p$, a contradiction. 
+If $\chi(g)=0$ for all non-trivial $\chi\in\Irr(G)$
+such that $p\nmid\chi(1)$, then
+\[
+-\frac{1}{p}=\sum_{p\mid\chi(1)}
+\frac{\chi(1)}{p}\chi(g)\in\A\cap\Q=\Z,
+\]
+a contradiction.
     Thus  
 	there exists an irreducible non-trivial representation 
 	$\phi$ with character $\chi$ such that $p$ does not divide
 	$\chi(1)$ and $\chi(g)\ne0$. By the previous theorem, 
 	$\phi_g$ is a scalar matrix. 
     
-    Since $G$ is simple, there are two cases to consider: 
+    Assume that $G$ is simple. Then there are two cases to consider: 
     either $\ker\phi=\{1\}$ or $\ker\phi=G$. 
     If $\ker\phi=\{1\}$, then 
 	$g$ is a non-trivial central element, a contradiction since 
     $|C|>1$. If $\ker\phi=G$, 
     then $\phi_g$ is the identity matrix for all $g\in G$. 
-    In particular, $\chi(g)=\trace\phi_g=n$. Then
+    In particular, $\chi(g)=\trace\phi_g=n$. Let $n=\chi(1)$. Then
     \[
     \langle\chi,\Tchar_G\rangle=\frac{1}{|G|}\sum_{g\in G}\chi(g)
     =n.
@@ -373,7 +371,7 @@ group.
 \index{Guralnick--Liebeck--O'Brien--Shalev--Tiep theorem}
 \label{thm:word_pq}
     Let $a,b\geq0$, $p$ and $q$ be prime numbers and $N=p^aq^b$. The map 
-    $(x,y)\mapsto x^Ny^N$ is surjective in every finite simple group. 
+    $(x,y)\mapsto x^Ny^N$ is surjective in every finite non-abelian simple group. 
 \end{theorem}
 
 The proof appears in~\cite{MR3827208}. 
@@ -402,45 +400,45 @@ The proof appears in~\cite{MR3827208}.
     Groups of odd order are solvable. 
 \end{theorem}
 
-The proof of Feit--Thompson theorem is extremely hard. 
-It occupies a full volume of the 
+The proof of the Feit--Thompson theorem is extremely hard. 
+It occupies an entire issue of the 
 \emph{Pacific Journal of Mathematics}~\cite{MR166261}. 
 A formal verification of the proof 
 (based on the computer software \lstinline{Coq}) 
 was announced in~\cite{MR3111271}.  
-\begin{optional}
+% \begin{optional}
     
-Back in the day it was believed that if a certain divisibility 
-conjecture is true, 
-the proof of Feit--Thompson theorem 
-could be simplified. 
+% Back in the day it was believed that if a certain divisibility 
+% conjecture is true, 
+% the proof of Feit--Thompson theorem 
+% could be simplified. 
 
-\begin{conj}[Feit--Thompson]
-\index{Feit--Thompson!conjecture}
-    There are no prime numbers $p$ and $q$ such that
-    $\frac {p^{q}-1}{p-1}$ divides $\frac{q^{p} - 1}{q - 1}$. 
-\end{conj}
+% \begin{conj}[Feit--Thompson]
+% \index{Feit--Thompson!conjecture}
+%     There are distinct no prime numbers $p$ and $q$ such that
+%     $\frac {p^{q}-1}{p-1}$ divides $\frac{q^{p} - 1}{q - 1}$. 
+% \end{conj}
 
-The conjecture remains open. However, now we know that 
-proving the conjecture will not simplify further
-the proof of Feit--Thompson theorem. 
+% The conjecture remains open. However, now we know that 
+% proving the conjecture will not simplify further
+% the proof of Feit--Thompson theorem. 
 
-In 2012 Le proved that the conjecture is true for $q=3$, see 
-\cite{MR2900154}. 
+% In 2012 Le proved that the conjecture is true for $q=3$, see 
+% \cite{MR2900154}. 
 
 
-In~\cite{MR297686} 
-Stephens proved that a certain stronger version of the conjecture 
-does not hold, as the integers 
-$\frac {p^{q}-1}{p-1}$ and $\frac{q^{p} - 1}{q - 1}$ 
-could have common factors. In fact, if $p=17$ and $q=3313$, 
-then 
-\[
-\gcd\left(\frac {p^{q}-1}{p-1},\frac{q^{p} - 1}{q - 1}\right)=112643.
-\]
+% In~\cite{MR297686} 
+% Stephens proved that a certain stronger version of the conjecture 
+% does not hold, as the integers 
+% $\frac {p^{q}-1}{p-1}$ and $\frac{q^{p} - 1}{q - 1}$ 
+% could have common factors. In fact, if $p=17$ and $q=3313$, 
+% then 
+% \[
+% \gcd\left(\frac {p^{q}-1}{p-1},\frac{q^{p} - 1}{q - 1}\right)=112643.
+% \]
 
-Nowadays, this can be easily checked on almost any desktop computer. 
-As far as I know, no other counterexamples to Stephen’s stronger version of the conjecture have been found.
+% Nowadays, this can be easily checked on almost any desktop computer. 
+% As far as I know, no other counterexamples to Stephens’ stronger version of the conjecture have been found.
 
 % \begin{lstlisting}
 % gap> Gcd((17^3313-1)/16,(3313^17-1)/3312);
@@ -454,7 +452,7 @@ As far as I know, no other counterexamples to Stephen’s stronger version of th
 % > Gcd(a,b);
 % 112643    
 % \end{lstlisting}
-\end{optional}
+%\end{optional}
 
 
 
