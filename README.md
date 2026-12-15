@@ -9,7 +9,7 @@ at Vrije Universiteit Brussel.
 
 ## PDF
 
-[Here](https://github.com/vendramin/representation/blob/main/notes.pdf) is the PDF.
+[Here](https://github.com/vendramin/representation/blob/main/notes.pdf) is the PDF. [Here](https://github.com/vendramin/representation/blob/main/dyslexic.pdf) is a dyslexic-friendly version.
 
 ## Citing
 
