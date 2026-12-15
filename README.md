@@ -16,7 +16,7 @@ at Vrije Universiteit Brussel.
 If you want to cite these notes, you may use the following entry:
 
 ```
-@misc{vendraminRM,
+@misc{vendraminRT,
     author       = {Vendramin, Leandro},
     title        = {Representation theory of algebras},
     note         = {Lecture notes, Vrije Universiteit Brussel},
