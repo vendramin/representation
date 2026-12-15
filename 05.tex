@@ -4,15 +4,16 @@
 
 Let $G$ be a finite group and let $p$ be a prime number dividing
 $|G|$. Write $\Syl_p(G)$ to denote the (non-empty) set of Sylow 
-$p$-subgroups of $G$. Recall that 
-the \emph{normalizer} of $P$ is the subgroup
+$p$-subgroups of $G$. Let $P\in\Syl_p(G)$. Recall that
+    the \emph{normalizer} of $P$ is the subgroup
 \[
 N_G(P)=\{g\in G:gPg^{-1}=P\}.
 \]
 
-McKay made the following conjecture for the prime $p=2$ and simple groups 
-and later generalized by Alperin in~\cite{MR0404417} and independently
-by Isaacs in~\cite{MR332945}. 
+McKay made the following conjecture for the prime
+$p=2$ and simple groups. The general formulation
+was first suggested by Isaacs in~\cite{MR332945}
+and later stated by Alperin in~\cite{MR0404417}.
 
 \begin{conjecture}[McKay]
 \index{McKay conjecture}
@@ -25,8 +26,8 @@ $G$ is a finite group and $P\in\Syl_p(G)$, then
 \]
 \end{conjecture}
 
-Isaacs 
-proved the conjecture for solvable groups; see~\cite{MR332945,MR3791517}. Using~\cite{MR2336079} and the classification of finite simple groups, Malle and Sp\"ath proved the conjecture for p = 2 in~\cite{MR3549625}.
+Using~\cite{MR2336079} and the classification of finite simple groups, Malle and Sp\"ath proved the conjecture for $p = 2$ in~\cite{MR3549625}. In full generality, McKay's conjecture was
+proved in 2024. 
 
 % \begin{theorem}[Malle--Sp\"ath]
 % \label{thm:MalleSpath}
@@ -42,9 +43,6 @@ proved the conjecture for solvable groups; see~\cite{MR332945,MR3791517}. Using~
 % The proof appears in~\cite{MR3549625} and uses the classification of 
 % finite simple groups. It uses a deep result of 
 % Isaacs, Malle and Navarro~\cite{MR2336079}. 
-
-In full generality, McKay's conjecture was
-proved in 2024. 
 
 \begin{theorem}[Cabanes--Sp\"ath]
 \label{thm:CabanesSpath}
@@ -79,7 +77,7 @@ verify McKay's conjecture for the Mathieu simple group
 $M_{11}$ of order 7920. 
 
 \begin{lstlisting}
-> M11 := sub<Sym(11) | (1,10)(2,8)(3,11)(5,7), (1,4,7,6)(2,11,10,9)>;
+> M11 := sub<Sym(11)|(1,10)(2,8)(3,11)(5,7),(1,4,7,6)(2,11,10,9)>;
 > McKay(M11,2);
 true
 > McKay(M11,3);
@@ -119,7 +117,7 @@ true
 % \end{lstlisting}
 
 \begin{bonus}
-    Verify the McKay's conjecture for 
+    Verify McKay's conjecture for 
     all sporadic simple groups. 
 \end{bonus}
 
@@ -141,7 +139,7 @@ then
 The Isaacs--Navarro conjecture is still open. However, 
 it is known to be true for solvable groups, 
 sporadic simple groups and 
-symmetric groups, see~\cite{MR1935849}. 
+symmetric groups. See~\cite{MR1935849}. 
 
 % IsaacsNavarro := function(G, k, p)
 %     local N, degG, degN, m, n;
@@ -199,8 +197,9 @@ that
 \label{eq:again_omega}
 \omega_\chi(C_i)\omega_\chi(C_j)=\sum_{k=1}^sa_{ijk}\omega_{\chi}(C_k),
 \end{equation}
-where $a_{ijk}$ is the number of solutions 
-of $xy=z$ with $x\in C_i$, $y\in C_j$ and $z\in C_k$. 
+where, for a fixed $z\in C_k$, $a_{ijk}$ is the
+number of solutions of $xy=z$ with $x\in C_i$
+and $y\in C_j$.
 
 \begin{theorem}[Burnside]
     \index{Burnside!theorem}
@@ -302,7 +301,7 @@ let
 \]
 
 \begin{theorem}[Frobenius]\label{thm:Frobenius_tau(g)}
-    \index{Frobenius!theorem on involutions}
+    \index{Frobenius!theorem on commutators}
     Let $G$ be a finite group. Then
     \[
     \tau(g)=|G|\sum_{\chi\in\Irr(G)}\frac{\chi(g)}{\chi(1)}.
@@ -316,8 +315,7 @@ let
     =\frac{1}{|G|}\sum_{z\in G}\chi(z)\overline{\chi(z)}
     =\frac{1}{|G|}\sum_{C}|C|\chi(C)\overline{\chi(C)},
     \]
-    where the last sum is taken over all conjugacy classes of $G$. 
-    Let $C$ be the conjugacy class of $g$. The equation
+    where the last sum is taken over all conjugacy classes of $G$. Fix $g\in G$. Let $C$ be a conjugacy class of $G$. The equation
     $xu^{-1}=g$ with $x\in C$ and $u\in C$ has 
     \[
         \frac{|C||C^{-1}|}{|G|}\sum_{\chi\in\Irr(G)}\frac{\chi(C)\chi(C^{-1})\chi(g^{-1})}{\chi(1)}
@@ -329,14 +327,14 @@ let
     \[
     |C|\sum_{\chi}\frac{\chi(C)\chi(C^{-1})\chi(g^{-1})}{\chi(1)}
     \]
-    solutions, where the sum is taken over all irreducible characters of $G$. 
+    solutions with $x\in C$, where the sum is taken over all irreducible characters of $G$. 
     Now we sum over all conjugacy classes $C$ of $G$:
     \begin{align*}
         \sum_{C}\sum_{\chi}|C|\frac{\chi(C)\chi(C^{-1})\chi(g^{-1})}{\chi(1)}
         &=\sum_{\chi}\frac{\chi(g^{-1})}{\chi(1)}\left(\sum_C|C|\chi(C)\chi(C^{-1})\right)\\
         &=|G|\sum_{\chi}\frac{\chi(g^{-1})}{\chi(1)}.
     \end{align*}
-    From this, the formula follows. 
+    Taking complex conjugates, the formula follows. 
 \end{proof}
 
 Application:
@@ -353,8 +351,8 @@ Application:
 \label{Ore}
 
 In 1951 Ore and independently It\^o
-proved that every element of any alternating simple group is a commutator. 
-Ore also mentioned that ``it is possible that a similar theorem holds for any simple group of finite order, but it seems that at present we do not have the necessary methods to investigate the question". 
+proved that every element of $\Alt_n$ for $n\geq5$ is a commutator. 
+Ore also mentioned that ``it is possible that a similar theorem holds for any simple group of finite order, but it seems that at present we do not have the necessary methods to investigate the question''. 
 
 \begin{conjecture}[Ore]
 \index{Ore conjecture}
@@ -473,7 +471,8 @@ The result we will now see is often called Burnside’s lemma. Burnside proved t
 \end{theorem}
 
 \begin{proof}
-    Let $X=\{x_1,\dots,x_n\}$ and $V$ be the complex vector space with basis $\{x_1,\dots,x_n\}$. 
+    Let $X=\{x_1,\dots,x_n\}$ and $V$ be the complex vector space with basis $\{x_1,\dots,x_n\}$. We endow $V$ with the inner product for which
+    $\{x_1,\dots,x_n\}$ is an orthonormal basis.
     Let $\rho\colon G\to\GL_n(\C)$, $g\mapsto\rho_g$, be the representation
     \[
     (\rho_g)_{ij}=\begin{cases}
@@ -578,26 +577,28 @@ of $G$ on $X$ is the number of orbitals.
 \end{proposition}
 
 \begin{proof}
-    The action \eqref{eq:orbitals} has 
-    $\Fix(g)\times\Fix(g)$ as fixed points, as 
+    For each $g\in G$, the set of fixed points of $g$
+under the action~\eqref{eq:orbitals} is
+equal to 
+$\Fix(g)\times\Fix(g)$, as
     \begin{align*}
         g\cdot (x,y)=(x,y)&\Longleftrightarrow
         (g\cdot x,g\cdot y)=(x,y)\\
         &\Longleftrightarrow g\cdot x=x\text{ and }g\cdot y=y\Longleftrightarrow
         (x,y)\in\Fix(g)\times\Fix(g).
     \end{align*}
-    Now the claim follows from Cauchy--Frobenius--Burnside theorem. 
+    Now the claim follows from the Cauchy--Frobenius--Burnside theorem. 
 \end{proof}
 
 \begin{definition}
-    Let $G$ act on a finite set $X$. 
+    Let $G$ act on a finite set $X$ with $|X|\geq2$. 
     We say that $G$ is \emph{2-transitive} on $X$ 
     if given $x,y\in X$ with $x\ne y$ and 
     $x_1,y_1\in X$ with $x_1\ne y_1$ there exists 
     $g\in G$ such that $g\cdot x=x_1$ and $g\cdot y=y_1$. 
 \end{definition}
 
-The symmetric group $\Sym_n$ acts 2-transitively on $\{1,\dots,n\}$. 
+The symmetric group $\Sym_n$ acts 2-transitively on $\{1,\dots,n\}$ for $n\geq2$. 
 
 \begin{proposition}
     If $G$ is 2-transitive on $X$, then the rank of $G$ on $X$ is two. 
