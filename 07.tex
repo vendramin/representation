@@ -98,7 +98,7 @@ $\dim S(V\otimes V)=n(n+1)/2$ and $\dim A(V\otimes V)=n(n-1)/2$.
     \chi_A(g)=\sum_{1\leq i<j\leq n}\lambda_i\lambda_j.
     \]
     On the other hand,
-    $g^2\cdot e_i=\lambda_i^2e_i$ for all $i$,
+    $g^2\cdot e_i=\lambda_i^2e_i$ for all $i$, so
     $\chi(g^2)=\sum_{i=1}^n\lambda_i^2$. Thus 
     \[
     \chi^2(g)=\chi(g)^2=\sum_{i=1}^n\sum_{j=1}^n\lambda_i\lambda_j=2\sum_{1\leq i<j\leq n}\lambda_i\lambda_j+\sum_{i=1}^n\lambda_i^2=2\chi_A(g)+\chi(g^2).
@@ -110,7 +110,7 @@ $\dim S(V\otimes V)=n(n+1)/2$ and $\dim A(V\otimes V)=n(n-1)/2$.
 
 \index{Involution}
 An \emph{involution} of a group is an element $x\ne 1$ such that $x^2=1$. 
-It is possible to use the character table to count the number
+It is possible to use the character table together with the squaring map on conjugacy classes to count the number
 of involutions.
 
 \begin{proposition}
@@ -139,10 +139,11 @@ of involutions.
         \langle\chi_S-\chi_A,\chi_1\rangle 
         &=\frac{1}{|G|}\sum_{g\in G}\chi(g^2)\\
         &=\frac{1}{|G|}\sum_{x\in G}\sum_{\substack{g\in G\\g^2=x}}\chi(g^2)
-        =\frac{1}{|G|}\sum_{x\in G}\theta(x)\chi(x)=\langle\theta,\chi\rangle.
+        =\frac{1}{|G|}\sum_{x\in G}\theta(x)\chi(x)=\langle\theta,\chi\rangle
     \end{align*}
+    since $\theta(x^{-1})=\theta(x)$ and $\chi(x^{-1})=\overline{\chi(x)}$. 
     Thus $\theta=\sum_{\chi\in\Irr(G)}\langle\chi_S-\chi_A,\chi_1\rangle\chi$. Now
-    the claim follows after evaluating this expression in 
+    the claim follows after evaluating this expression at 
     $x=1$. 
 \end{proof}
 
@@ -193,7 +194,7 @@ Since
 for all $\chi\in\{\chi_1,\chi_2\}$ and
 \[
 \langle (\chi_3)_S-(\chi_3)_A,\chi_1\rangle
-=\frac{1}{6}(12+6-2)=\frac16(2+6-2)=1,
+=\frac16(2+6-2)=1,
 \]
 Proposition~\ref{pro:involutions} yields 
 \begin{align*} 
@@ -264,7 +265,7 @@ Now we prove the Brauer--Fowler theorem.
     \]
     Let $G$ act on $G/H$ 
     by left multiplication, and let 
-    $\rho\colon G\to\Sym_{n^2}$ be the corresponding
+    $\rho\colon G\to\Sym_{(G:H)}\hookrightarrow\Sym_{n^2}$ be the corresponding
     group homomorphism. Since $G$ is simple, either 
     $\ker\rho=\{1\}$ or $\ker\rho=G$. If $\ker\rho=G$, then
     $\rho(g)(yH)=yH$ for all $g\in G$ and $y\in G$. 
@@ -280,7 +281,7 @@ Now we prove the Brauer--Fowler theorem.
     m=(|G|-1)/t<n.
     \]
     It is enough to show that
-    $G$ contains a subgroup of index $\leq m^2$. 
+    $G$ contains a proper subgroup of index $\leq m^2$. 
 
     Let $C_1,\dots,C_k$ be the conjugacy classes of $G$, where $C_1=\{1\}$. 
     Since $G$ is simple and non-abelian, $|C_i|>1$ 
@@ -484,57 +485,57 @@ it follows that $\xi\in\Irr(G)$. We have found the character table of $G$.
 % chi_3^2(g) : 16,4,1,0,0,1,1
 % chi_3(g^2) : 4,4,1,4,0,1,-1
 
-\begin{optional}
-\section{An elementary proof of the Brauer--Fowler theorem}
+% \begin{optional}
+% \section{An elementary proof of the Brauer--Fowler theorem}
 
-We need to find a subgroup of index $\leq 2n^2$. 
-Let $X$ be the conjugacy class of $x$. For $g\in G$ let
-\[
-J(g)=\{z\in X:zgz^{-1}=g^{-1}\}.
-\]
-We claim that $|J(g)|\leq|C_G(g)|$. The map $J(g)\to C_G(g)$, $z\mapsto gz$, 
-is well-defined,~as 
-\[
-(gz)g(gz)^{-1}=g(zgz^{-1})g^{-1}=g^{-1}\in C_G(g).
-\]
-It is injective, as $gz=gz_1$ implies $z=z_1$.
+% We need to find a subgroup of index $\leq 2n^2$. 
+% Let $X$ be the conjugacy class of $x$. For $g\in G$ let
+% \[
+% J(g)=\{z\in X:zgz^{-1}=g^{-1}\}.
+% \]
+% We claim that $|J(g)|\leq|C_G(g)|$. The map $J(g)\to C_G(g)$, $z\mapsto gz$, 
+% is well-defined,~as 
+% \[
+% (gz)g(gz)^{-1}=g(zgz^{-1})g^{-1}=g^{-1}\in C_G(g).
+% \]
+% It is injective, as $gz=gz_1$ implies $z=z_1$.
 
-Let $J=\{(g,z)\in G\times X:zgz^{-1}=g^{-1}\}$.  
-Since $X\times X\to J$, $(y,z)\mapsto (yz,z)$, 
-is well-defined (since $z(yz)z^{-1}=zy=(yz)^{-1}$) and
-it is trivially injective, 
-\[
-|X|^2\leq |J|=\sum_{(g,z)\in J}1\leq\sum_{g\in G}|J(g)|
-\leq\sum_{g\in G}|C_G(g)|=k|G|,
-\]
-where $k$ is the number of conjugacy classes of $G$, 
-as $(g,z)\in J$ if and only if $z\in J(g)$. Thus $|G|\leq kn^2$, as
-\[
-\left(\frac{|G|}{|C_G(x)|}\right)^2=|X|^2=\frac{|G|^2}{n^2}\leq k|G|.
-\]
+% Let $J=\{(g,z)\in G\times X:zgz^{-1}=g^{-1}\}$.  
+% Since $X\times X\to J$, $(y,z)\mapsto (yz,z)$, 
+% is well-defined (since $z(yz)z^{-1}=zy=(yz)^{-1}$) and
+% it is trivially injective, 
+% \[
+% |X|^2\leq |J|=\sum_{(g,z)\in J}1\leq\sum_{g\in G}|J(g)|
+% \leq\sum_{g\in G}|C_G(g)|=k|G|,
+% \]
+% where $k$ is the number of conjugacy classes of $G$, 
+% as $(g,z)\in J$ if and only if $z\in J(g)$. Thus $|G|\leq kn^2$, as
+% \[
+% \left(\frac{|G|}{|C_G(x)|}\right)^2=|X|^2=\frac{|G|^2}{n^2}\leq k|G|.
+% \]
 
-\begin{claim}
-    There exists a non-trivial conjugacy class with $\leq 2n^2$ elements.
-\end{claim}
+% \begin{claim}
+%     There exists a non-trivial conjugacy class with $\leq 2n^2$ elements.
+% \end{claim}
 
-Assume that the claim is not true. Let
-$C_1,\dots,C_k$ be the conjugacy classes of $G$, where 
-$C_1=\{1\}$ and $|C_i|>2n^2$ for all $i\in\{2,\dots,k\}$. Then
-\[
-|G|=1+\sum_{i=2}^k|C_i|>1+\sum_{i=2}^k2n^2=1+(k-1)2n^2\geq |G|,
-\]
-a contradiction. 
+% Assume that the claim is not true. Let
+% $C_1,\dots,C_k$ be the conjugacy classes of $G$, where 
+% $C_1=\{1\}$ and $|C_i|>2n^2$ for all $i\in\{2,\dots,k\}$. Then
+% \[
+% |G|=1+\sum_{i=2}^k|C_i|>1+\sum_{i=2}^k2n^2=1+(k-1)2n^2\geq |G|,
+% \]
+% a contradiction. 
 
-\begin{claim}
-    There exists a subgroup $H$ of $G$ such that
-    $(G:H)\leq 2n^2$.
-\end{claim}
+% \begin{claim}
+%     There exists a subgroup $H$ of $G$ such that
+%     $(G:H)\leq 2n^2$.
+% \end{claim}
 
-Let $C$ be a conjugacy class of $G$ such that
-$|C|\leq 2n^2$. Let $g\in C$.
-Then $H=C_G(g)$ is a subgroup of $G$ such that
-$(G:H)\leq 2n^2$.
-\end{optional}
+% Let $C$ be a conjugacy class of $G$ such that
+% $|C|\leq 2n^2$. Let $g\in C$.
+% Then $H=C_G(g)$ is a subgroup of $G$ such that
+% $(G:H)\leq 2n^2$.
+% \end{optional}
 
 
 \section{Restriction of characters}
@@ -543,12 +544,12 @@ $(G:H)\leq 2n^2$.
     Let $G$ be a finite group and $f\colon G\to\C$ be
     a map. For a subgroup $H$ of $G$, the \emph{restriction}
     of $f$ to $H$ is the map 
-    $\Res_H^G=f|_H\colon H\to\C$, $h\mapsto f(h)$. 
+    $\Res_H^Gf=f|_H\colon H\to\C$, $h\mapsto f(h)$. 
 \end{definition}
 
 \begin{exercise}
 \label{xca:restriction}
-    Let $G$ be a finite group. Prove that
+    Let $G$ be a finite group and $H$ be a subgroup of $G$. Prove that
     the map 
     \[
     \Res_H^G\colon\cf(G)\to\cf(H),\quad  f\mapsto\Res_H^G f,
@@ -560,14 +561,14 @@ One important property is the following:
 
 \begin{exercise}
 \label{xca:Res}
-Let $G$ be a finite group, $H$ a subgroup of $G$ and $\chi \in \Char(G)$. Prove that $\Res_H^G\chi \in \Char(H)$.
+Let $G$ be a finite group, $H$ be a subgroup of $G$, and $\chi \in \Char(G)$. Prove that $\Res_H^G\chi \in \Char(H)$.
 \end{exercise}
 
-The restriction of an irreducible representations
+The restriction of an irreducible representation
 does not need to be irreducible: 
 
 \begin{example}
-    Let $G=\D_4=\langle r,s:r^4=s^2=1,\,srs=r^{-1}\rangle$ the dihedral group
+    Let $G=\D_4=\langle r,s:r^4=s^2=1,\,srs=r^{-1}\rangle$ be the dihedral group
     of eight elements. Let $V$ be a complex vector space
     with basis $\{v_1,v_2\}$. Then $V$ is a $\C[G]$-module with 
     \[
@@ -592,8 +593,8 @@ does not need to be irreducible:
     the $\C[H]$-module structure given by 
     \[
     r^2\cdot v_1=-v_1,\quad
-    r^2\cdot v_2=-v_1,\quad
-    s\cdot v_1=-v_1,\quad
+    r^2\cdot v_2=-v_2,\quad
+    s\cdot v_1=v_1,\quad
     s\cdot v_2=-v_2.
     \]
     The character of $\Res_H^GV$ is
@@ -605,15 +606,15 @@ does not need to be irreducible:
     0 & \text{otherwise}.
     \end{cases}
     \]
-    Since $\langle\Res_H^G\chi,\Res_H^G\chi\rangle=0$, 
-    the character of $\Res_H^G\chi$ is not irreducible. Thus $V$ 
+    Since $\langle\Res_H^G\chi,\Res_H^G\chi\rangle=2$, 
+    the character $\Res_H^G\chi$ is not irreducible. Thus $V$ 
     is not simple as a $\C[H]$-module. 
 \end{example}
 
 \begin{exercise}
 \label{xca:constituent_restriction}
     Let $H$ be a subgroup of $G$ and 
-    $\phi\in\Char(H)$. Prove that there exists 
+    $0\ne\phi\in\Char(H)$. Prove that there exists 
     $\chi\in\Irr(G)$ such that
     $\langle\Res_H^G\chi,\phi\rangle\ne 0$.
 \end{exercise}
@@ -656,7 +657,7 @@ the map $f\mapsto f^0$ is linear.
 
 \begin{exercise}
 \label{xca:induction}
-    Let $G$ be a finite group. Prove that
+    Let $G$ be a finite group and $H$ be a subgroup of $G$. Prove that
     the map 
     \[
     \Ind_H^G\colon\cf(H)\to\cf(G),\quad  f\mapsto\Ind_H^G(f),
@@ -707,7 +708,11 @@ The following exercise shows that the induction of a character yields a characte
 Let us show an easy application of Exercise~\ref{xca:induced_representations}. 
 
 \begin{example}
-    Let $G=\{\pm1,\pm i,\pm j,\pm k\}$ the quaternion group. Then $[G,G]=\{1,-1\}$ and $G/[G,G]\simeq C_2\times C_2$ (since $G$ is non-abelian, $G/[G,G]$ cannot be cyclic). Thus 
+    Let 
+    \[ 
+    G=\{\pm1,\pm i,\pm j,\pm k\}
+    \]
+    be the quaternion group. Then $[G,G]=\{1,-1\}$ and $G/[G,G]\simeq C_2\times C_2$. Thus 
     there are four degree-one representations of $G$ (see Exercise~\ref{xca:degree-one}). Let $H=\langle i\rangle=\{1,-1,i,-i\}$. Thus $|H|=4$ and $(G:H)=2$. 
     Let $t_1=1$ and $t_2=j$. Then $\{t_1,t_2\}$ is a left
     transversal of $H$ in $G$. Let 
@@ -747,7 +752,7 @@ Before proving that the induction of a character is a character, we  mention the
     \[
     \langle\Ind_H^Ga,b\rangle=\langle a,\Res_H^Gb\rangle
     \quad\text{and}\quad
-    \langle\Res_H^Ga,b\rangle=\langle a,\Ind_H^Gb\rangle.
+    \langle\Res_H^Gb,a\rangle=\langle b,\Ind_H^Ga\rangle.
     \]
 \end{theorem}
 
@@ -819,7 +824,7 @@ Before proving that the induction of a character is a character, we  mention the
 \begin{exercise}
 \label{xca:induction_S3}
     Let $G=\Sym_3$ and $H=\langle (12)\rangle$. 
-    Let $\varphi=\sgn|_H$ be the restriction sign homomorphism 
+    Let $\varphi=\sgn|_H$ be the restriction of the sign homomorphism 
     to the subgroup $H$. Compute 
     $\Ind_H^G\varphi$. 
 \end{exercise}
@@ -848,7 +853,7 @@ There are some useful properties that are easy to show.
 \begin{exercise}
 \label{xca:useful_Ind}
     Let $G$ be a finite group, $H$ be a subgroup
-    of $G$ and $t_1,\dots,t_k$ be a transversal
+    of $G$ and $t_1,\dots,t_k$ be a left transversal
     of $H$ in $G$. Prove that
     \[
     (\Ind_H^G\alpha)(g)=\sum_{i=1}^k\alpha^0(t_i^{-1}gt_i)

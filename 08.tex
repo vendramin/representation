@@ -110,17 +110,17 @@ that $\tau(\sigma(\chi))(gN)=\chi(gN)$. Similarly, if $\psi\in\Char(G)$ is such 
 
 
 
-We now prove that $\chi$ is irreducible if and only if 
-$\widetilde{\chi}$ is irreducible. If $U$ is a subspace of $V$, then 
+We now prove that $\psi$ is irreducible if and only if
+$\widetilde{\psi}$ is irreducible. If $U$ is a subspace of $V$, then
 \begin{align*}
 \text{$U$ is $G$-invariant}
-&\Longleftrightarrow \rho(g)(U)\subseteq U\text{ for all $g\in G$}\\
-&\Longleftrightarrow \widetilde{\rho}(gN)(U)\subseteq U\text{ for all $g\in G$}.
+&\Longleftrightarrow \rho(g)(U)\subseteq U\text{ for all $g\in G$}
+\Longleftrightarrow \widetilde{\rho}(gN)(U)\subseteq U\text{ for all $g\in G$}.
 \shortintertext{Thus}
-\chi\text{ is irreducible }&\Longleftrightarrow
-\rho\text{ is irreducible }\\
-&\Longleftrightarrow\widetilde{\rho}\text{ is irreducible }\Longleftrightarrow
-\widetilde{\chi}\text{ is irreducible }\qedhere.
+\psi\text{ is irreducible }&\Longleftrightarrow
+\rho\text{ is irreducible }
+\Longleftrightarrow\widetilde{\rho}\text{ is irreducible }\Longleftrightarrow
+\widetilde{\psi}\text{ is irreducible.}\qedhere
 \end{align*}
 \end{proof}
 
@@ -145,11 +145,12 @@ $\widetilde{\chi}$ is irreducible. If $U$ is a subspace of $V$, then
     $\widetilde{\chi}_i$ of $G/N$. 
     Since $(12)(34)\in N$ and $(13)(1234)=(12)(34)\in N$, 
     \begin{align*}
-        \chi( (12)(34) )=\widetilde{\chi}(N),\quad
-        \chi( (1234) )=\widetilde{\chi}((13)N)=\widetilde{\chi}((12)N).
+\chi_i((12)(34))=\widetilde{\chi}_i(N),\quad
+\chi_i((1234))=\widetilde{\chi}_i((13)N)
+=\widetilde{\chi}_i((12)N).
     \end{align*}
-    Since the characters $\widetilde{\chi_i}$ are irreducibles, 
-    the liftings $\chi_i$ are also irreducibles. With this process
+    Since the characters $\widetilde{\chi_i}$ are irreducible, 
+    the liftings $\chi_i$ are also irreducible. With this process
     we obtain the following irreducible characters of $G$:
     	\begin{center}
 		\begin{tabular}{|c|rrrrr|}
@@ -189,8 +190,8 @@ of normal subgroups. In particular, the character table detects simple groups.
     If $g$ and $h$ are conjugate, then $\chi(g)=\chi(h)$, as characters are class functions
     of $G$.
     Conversely, if $\chi(g)=\chi(h)$ for all $\chi\in\Char(G)$, then 
-    $f(g)=f(h)$ for all class function $f$ of $G$, 
-    as characters $G$ generate the space of class functions of $G$. In particular, 
+    $f(g)=f(h)$ for every class function $f$ of $G$, 
+    as characters of $G$ generate the space of class functions of $G$. In particular, 
     $\delta(g)=\delta(h)$, where
     \[
     \delta(x)=\begin{cases}
@@ -254,7 +255,7 @@ As a corollary of Proposition \ref{pro:normal},
 we can use the character table to detect simple groups.
 
 \begin{proposition}
-    Let $G$ be a finite group. Then $G$ is not simple if and only if 
+    Let $G$ be a non-trivial finite group. Then $G$ is not simple if and only if 
     there exists a non-trivial irreducible character $\chi$ such that
     $\chi(g)=\chi(1)$ 
     for some $g\in G\setminus\{1\}$. 
@@ -311,7 +312,7 @@ we can use the character table to detect simple groups.
 			$\chi_{3}$ & 8 & 0 & 0 & -1 & 1 & 1\tabularnewline
 		    $\chi_{4}$ & 3 & -1 & 1 & 0 & $\alpha$ & $\overline{\alpha}$ \tabularnewline
 			$\chi_{5}$ & 3 & -1 & 1 & 0 & $\overline{\alpha}$ & $\alpha$\tabularnewline
-			$\chi_{6}$ & 6 & 2 & 0 & 0 & 0 & 0\tabularnewline
+			$\chi_{6}$ & 6 & 2 & 0 & 0 & -1 & -1\tabularnewline
 			\hline
 		\end{tabular}
 	\end{center}    
@@ -375,7 +376,7 @@ bab^{-1}=\begin{pmatrix}
 \end{equation}
 Every element of $H$ is of the form $a^ib^j$ for $i\in\{0,\dots,p-1\}$ and  $j\in\{0,\dots,q-1\}$. 
 Thus $|H|=pq$. Using~\eqref{eq:pq} we can compute 
-the multiplication table of $G$. 
+the multiplication table of $H$. 
 
 \begin{exercise}
 \label{xca:Fpq_unique}
@@ -428,7 +429,7 @@ Using Exercise~\ref{xca:Frobenius_pq}, we can prove, for example, that every gro
 \index{Malnormal subgroup}
 A subgroup $H$ such that $gHg^{-1}\cap H=\{1\}$ for all 
 $g\not\in H$ is called a \emph{malnormal} subgroup. 
-Note that if $H$ is malnormal, then $N_G(H)=H$. 
+Note that if $H$ is non-trivial and malnormal, then $N_G(H)=H$. 
 
 \begin{exercise}
 \label{xca:malnormal}
@@ -442,7 +443,7 @@ Note that if $H$ is malnormal, then $N_G(H)=H$.
     \end{enumerate}
 \end{exercise}
 
-For any group $G$, the subgroups $\{1\}$ and $G$ are malnormal in $G$. Moreover, they are the only subgroups of $G$ that are both normal and malnormal
+For any group $G$, the subgroups $\{1\}$ and $G$ are malnormal in $G$. Moreover, they are the only subgroups of $G$ that are both normal and malnormal.
 
 \begin{exercise}
     Let $G$ be a group. Prove the following statements:
@@ -479,7 +480,7 @@ For any group $G$, the subgroups $\{1\}$ and $G$ are malnormal in $G$. Moreover,
 
 \begin{exercise}
 \label{xca:malnormal_center}
-    Let $G$ be a group and $H$ be a non-trivial
+    Let $G$ be a group and $H$ be a proper non-trivial
     subgroup of $G$. Prove that if $Z(G)\ne\{1\}$, then
     $H$ is not malnormal in $G$. 
 \end{exercise}
@@ -494,7 +495,7 @@ For any group $G$, the subgroups $\{1\}$ and $G$ are malnormal in $G$. Moreover,
 
 \begin{example}
     Let $G$ be a finite group 
-    and $P\in\Syl_p(G)$ be such that $|P|=p$ and $N_G(P)=P$. Then $G$ is a Frobenius group
+    and $P\in\Syl_p(G)$ be such that $P\ne G$, $|P|=p$ and $N_G(P)=P$. Then $G$ is a Frobenius group
     with complement $P$. 
 \end{example}
 
@@ -599,7 +600,7 @@ group with complement $\langle s\rangle$.
   =\sum_{\substack{\eta,\theta\in\Irr(G)\\\eta,\theta\ne1_G}}\langle\Ind_H^G\alpha,\eta\rangle\langle\Ind_H^G\alpha,\theta\rangle\langle\eta,\theta\rangle
   =\sum_{\substack{\eta\ne 1_G\\\eta\in\Irr(G)}}\langle\Ind_H^G\alpha,\eta\rangle^2,
   \]
-  there is a unique $\eta\in\Irr(G)$ such that 
+  there is a unique $\eta\in\Irr(G)\setminus\{1_G\}$ such that 
   $\langle\Ind_H^G\alpha,\eta\rangle^2=1$ and all the other products are zero, 
   that is 
   $\phi=\pm\eta$ for some $\eta\in\Irr(G)$. Since 
@@ -625,7 +626,7 @@ group with complement $\langle s\rangle$.
   \[
 	\Ind_H^G\alpha(n)=\frac{1}{|H|}\sum_{\substack{x\in G\\x^{-1}nx\in H}}\alpha(x^{-1}nx)=0, 
   \]
-  as $n\in N$ implies that the set $\{x\in G:x^{-1}nx\in H\}$ is empty. Since 
+  as $1\ne n\in N$ implies that the set $\{x\in G:x^{-1}nx\in H\}$ is empty. Since 
   \[
   0=\Ind_H^G\alpha(n)
   =\phi_{\chi}(n)-\chi(1)=\phi_{\chi}(n)-\phi_{\chi}(1),
@@ -650,10 +651,11 @@ group with complement $\langle s\rangle$.
   We now prove that $M\cap
   xHx^{-1}=\{1\}$ for all $x\in G$. Let $x\in G$ and $m\in M\cap xHx^{-1}$. Since 
   $m=xhx^{-1}$ for some $h\in H$, $x^{-1}mx\in H\cap M=\{1\}$.  This implies that 
-  $m=1$.
+  $m=1$. Thus $M\subseteq N$. Hence $N=M$ is normal in $G$,
+as $M$ is an intersection of kernels.
 \end{proof}
 
-There is no proof of Frobenius’ theorem that is  independent of character theory. Purely group-theoretic proofs exist in cases where the Frobenius complement has even order or is solvable; see
+No purely group-theoretic proof of Frobenius' theorem is known in full generality. Such proofs exist in cases where the Frobenius complement has even order or is solvable; see
 \cite[Remark 16.2]{MR1645304}. The Feit--Thompson theorem (which relies heavily on character theory and is significantly more difficult than Frobenius’ theorem) implies that these two cases cover all possibilities. 
 
 In 2013, Terence Tao discovered an \href{https://terrytao.wordpress.com/2013/05/24/a-fourier-analytic-proof-of-frobeniuss-theorem/}{alternative 
