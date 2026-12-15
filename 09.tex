@@ -46,9 +46,9 @@ by Frobenius.
 See~\cite[Theorem 6.24]{MR2426855} for the proof.
 \end{optional}
 
-\section{The Cameron--Cohen theorem (again)}
-
-In this section, we use Frobenius’ theorem to strengthen the Cameron--Cohen theorem on derangements (Theorem~\ref{thm:CameronCohen}). To do so, we first require an alternative version of Frobenius’ theorem.
+% We will use the following version of Frobenius'
+% theorem to prove the second assertion of
+% Theorem~\ref{thm:CameronCohen}.
 
 % Luca: 
 % I feel like we should split corollary 9.4 into different cases. The case when G acts strictly transitive because then there exists no x \in X such that G_x is non-trivial (which is needed to obtain a Frobenius group), but in this case the set N formed by the identity and the derangements of G is completely G which is normal. The other case is the one you do in the proof, but you should mention that N is a normal subgroup not just a subgroup. Same for example 9.5 N is moreover a normal subgroup (which is the point of your example I think…)
@@ -65,7 +65,9 @@ In this section, we use Frobenius’ theorem to strengthen the Cameron--Cohen th
 \end{corollary}
 
 \begin{proof}
-  Let $x\in X$ and $H=G_x$. We claim that 
+  Let $x\in X$ and $H=G_x$. If $|X|=1$, then $N=\{1\}$. If $H=\{1\}$,
+then all point stabilizers are trivial and hence $N=G$.
+Thus we may assume that $\{1\}\ne H\subsetneq G$. We claim that 
   if $g\in G\setminus H$, then $H\cap
   gHg^{-1}=\{1\}$. If $h\in H\cap gHg^{-1}$, then
   $h\cdot x=x$ and $(g^{-1}hg)\cdot
@@ -77,7 +79,7 @@ In this section, we use Frobenius’ theorem to strengthen the Cameron--Cohen th
   \[
     N=\left(G\setminus\bigcup_{g\in G}gHg^{-1}\right)\cup\{1\}
   \]
-  is a subgroup of $G$. Let us compute the elements of $N$. If 
+  is a normal subgroup of $G$. Let us compute the elements of $N$. If 
   $h\in\bigcup_{g\in G}gHg^{-1}$, then there exists  $g\in G$ such that $g^{-1}hg\in H$,
   that is $(g^{-1}hg)\cdot x=x$; equivalently, 
   $h\in G_{g\cdot x}$. Therefore, the 
@@ -95,7 +97,7 @@ In this section, we use Frobenius’ theorem to strengthen the Cameron--Cohen th
 	x=f(x)=ax+b\implies a\ne 1\text{ and } x=b/(1-a).
   \]
   In this case, $N=\{f:f(x)=x+b\,,b\in F\}$ 
-  is a subgroup of $G$.
+  is a normal subgroup of $G$.
 \end{example}
 
 \begin{exercise}
@@ -109,7 +111,7 @@ In this section, we use Frobenius’ theorem to strengthen the Cameron--Cohen th
 Let $G$ be a finite group that acts faithfully and transitively 
 on a finite set $X$, say 
 $G\leq\Sym_n$, where $X=\{1,2,\dots,n\}$. Let 
-$G_0$ be the set of elements $g\in G$ with no fixed-points, 
+$G_0$ be the set of elements $g\in G$ with no fixed points, 
 that is $g(x)\ne x$ for all $x\in X$. 
 Such permutations are known as \emph{derangements}. 
 
@@ -138,6 +140,7 @@ We want to estimate the number of derangements. For this purpose, let $c_0 = |G_
 \begin{theorem}[Cameron--Cohen]
     \index{Cameron--Cohen!theorem}
     \label{thm:CameronCohen}
+    Let $n\geq2$. 
     If $G$ is a subgroup of $\Sym_n$ that acts transitively on 
     $\{1,\dots,n\}$, then $c_0\geq\frac{1}{n}$. Moreover, 
     if $n$ is not the power of a prime number, then
@@ -197,22 +200,32 @@ We want to estimate the number of derangements. For this purpose, let $c_0 = |G_
     Hence $(\chi(g)-1)(\chi(g)-n)=0$
     for all $g\in G\setminus G_0$. 
     
-    By Corollary~\ref{cor:Frobenius_combinatorio}, 
-    the subset $N=G_0\cup\{\id\}$ is a normal subgroup of $G$. Moreover, $G=N\rtimes H$ for some 
-    subgroup $H$ of $G$ of order $n$. Since 
-    $n=|H|=|N|-1$, $H$ acts freely and transitively 
-    on $N\setminus\{1\}$. 
+    By Corollary~\ref{cor:Frobenius_combinatorio},
+the subset $N=G_0\cup\{\id\}$ is a normal subgroup of $G$.
+    Let $x\in X$ and $H=G_x$. Since the rank is two,
+$H$ acts transitively on $X\setminus\{x\}$.
+This action is free, as every non-trivial element
+of $G$ fixes at most one element of $X$.
+Thus $|H|=n-1$ and
+\[
+|N|=1+|G_0|=1+|G|/n=1+|H|=n.
+\]
+Since $N\cap H=\{1\}$, it follows that $G=N\rtimes H$.
+If $h\in H$ commutes with $u\in N\setminus\{1\}$,
+then $h$ fixes both $x$ and $u\cdot x$. Thus $h=1$.
+Since $|H|=|N|-1$, $H$ acts freely and transitively
+on $N\setminus\{1\}$ by conjugation.
 
-    We claim that $N$ is a $p$-group for some prime number $p$. Let $n,m\in N\setminus\{1\}$. Since $H$ is transitive on $N\setminus\{1\}$, 
-    there exists $h\in H$ such that $h\cdot n=m$. Then
+    We claim that $N$ is a $p$-group for some prime number $p$. Let $u,v\in N\setminus\{1\}$. Since $H$ is transitive on $N\setminus\{1\}$, 
+    there exists $h\in H$ such that $h\cdot u=v$. Then
     \[
-    |n|=|h\cdot n|=|m|,
+    |u|=|h\cdot u|=|v|,
     \]
     since for each $h\in H$, the map 
     $x\mapsto h\cdot x$ is an automorphism of $N$. Thus every two elements of $N\setminus\{1\}$ have 
     the same order. Let $p$ be a prime divisor 
     of $|N|$. By Cauchy's theorem, there exists 
-    $n\in N$ such that $|n|=p$. Since all non-trivial
+    $u\in N$ such that $|u|=p$. Since all non-trivial
     elements of $N$ have the same order, 
     $N$ is a $p$-group. Therefore 
     $n=|N|$ is a power of a prime.
@@ -230,8 +243,7 @@ Cameron--Cohen theorem can be improved:
 \begin{theorem}[Guralnick--Wan]
     \index{Guralnick--Wan theorem}
     Let $G$ be a finite transitive group of degree $n\geq2$. If $n$ 
-    is not a power of a prime number and 
-    $G\ne\Sym_n$ for $n\in\{2,4,5\}$, then $c_0\geq 2/n$.
+    is not a power of a prime number, then $c_0\geq 2/n$.
 \end{theorem}
 
 The proof appears in~\cite{MR1484879} and uses
@@ -374,7 +386,7 @@ The matrix of $\rho_\sigma$ in the standard basis is
 
 \begin{lemma}
 	\label{lem:permutaciones}
-	For $n\geq1$ let $\rho\colon\Sym_n\to\GL_n(C)$ be the natural 
+	For $n\geq1$ let $\rho\colon\Sym_n\to\GL_n(\C)$ be the natural 
 	representation of the symmetric group. 
 	If $A\in\C^{n\times n}$ and $\sigma\in\Sym_n$, then
 	\[
@@ -441,7 +453,7 @@ $G$, then $C^{-1}=\{xg^{-1}x^{-1}:x\in G\}$.
   For example, using Lemma~\ref{lem:permutaciones}, 
   \[
   \overline{X_{ij}}=\overline{\chi_i(C_j)}
-  =\chi_i(C_j^{-1})=\chi_i(C_{\beta(j)}=X_{i\beta(j)}=(X\rho_\beta)_{ij}.
+  =\chi_i(C_j^{-1})=\chi_i(C_{\beta(j)})=X_{i\beta(j)}=(X\rho_\beta)_{ij}.
   \]
   
   Since $X$ is invertible, $\rho_{\alpha}=X\rho_{\beta}X^{-1}$. Thus 
@@ -500,7 +512,7 @@ $G$, then $C^{-1}=\{xg^{-1}x^{-1}:x\in G\}$.
     =1+2(k-1)+8\sum_{j=2}^km_j(m_j+1).
   \end{align*}
   Hence $|G|\equiv r\bmod{16}$, 
-  as $r=1+2k$ and every $m_j(m_j+1)$ is even. 
+  as $r=1+2(k-1)$ and every $m_j(m_j+1)$ is even. 
 \end{proof}
 
 As an immediate consequence of Theorem~\ref{thm:Burnside_mod16}, we conclude that every group of order 15 is abelian.
