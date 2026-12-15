@@ -22,7 +22,7 @@ If you want to cite these notes, you may use the following entry:
     note         = {Lecture notes, Vrije Universiteit Brussel},
     year         = {2026},
     howpublished = {\url{https://github.com/vendramin/representation}},
-    doi          = {10.5281/zenodo.8297586.}
+    doi          = {10.5281/zenodo.8297586}
 }
 ```
 
