@@ -6,17 +6,17 @@ We now describe some crucial examples of representations.
     Let $\rho\colon G\to\GL(V)$ and 
     $\psi\colon G\to\GL(W)$ be representations. The \emph{direct sum} 
     $\rho\oplus\psi\colon G\to\GL(V\oplus W)$, $g\mapsto (\rho_g,\psi_g)$, 
-    is a representation. This is equivalent to say that
+    is a representation. This is equivalent to saying that
     the vector space $V\oplus W$ is a $\C[G]$-module with
     \[
     g\cdot (v,w)=(g\cdot v,g\cdot w),\quad
-    g\in G,\;v\in v,\;w\in W.
+    g\in G,\;v\in V,\;w\in W.
     \]
 \end{example}
 
 Let $V$ be a vector space with basis $\{v_1,\dots,v_k\}$ and 
 $W$ be a vector space with basis $\{w_1,\dots,w_l\}$. A 
-\emph{tensor product} of $V$ and $W$ is a vector space $X$ with 
+\emph{tensor product} of $V$ and $W$ is a vector space $X$  
 together with a bilinear map 
 \[
 V\times W\to X,
@@ -37,7 +37,7 @@ and it is denoted by $V\otimes W$. Note that
     is a $\C[G]$-module 
     with
     \[
-    g\cdot v\otimes w=g\cdot v\otimes g\cdot w,
+    g\cdot(v\otimes w)=g\cdot v\otimes g\cdot w,
     \quad
     g\in G,\;v\in V,\;w\in W.
     \]
@@ -134,7 +134,8 @@ A representation is
 
 Fix a finite group $G$ and consider
 (matrix) representations of $G$. We use linear algebra to study 
-these representations. 
+these representations. In this section, all $\C[G]$-modules
+will be finite-dimensional.
 
 \begin{definition}
 	\index{Character}
@@ -167,7 +168,7 @@ representation.
 -1&0
     \end{pmatrix},
 \]
-we conclude that $\rho_{(132)}=-1$. Similar calculations show
+we conclude that $\chi_{(132)}=-1$. Similar calculations show
 that
     \[
     \chi_{\id}=2, 
@@ -183,7 +184,7 @@ that
 	\begin{enumerate}
 		\item $\chi(1)=\dim V$. 
 		\item $\chi(g)=\chi(hgh^{-1})$ for all $h\in G$.
-		\item $\chi(g)$ is the sum of $\chi(1)$ roots of one of order $|g|$. 
+		\item $\chi(g)$ is the sum of $\chi(1)$ roots of one whose orders divide $|g|$. 
 		\item $\chi(g^{-1})=\overline{\chi(g)}$. 
 		\item $|\chi(g)|\leq\chi(1)$.  
 	\end{enumerate} 
@@ -263,7 +264,7 @@ One proves that $\cf(G)$ is a complex vector space.
   \end{pmatrix}$. 
   Thus  
   \[
-    \chi_{\rho\oplus\psi}(g)=\trace((\rho\oplus\phi)_g)=\trace(\rho_g)+\trace(\psi_g)=\chi_\rho(g)+\chi_\psi(g).\qedhere
+    \chi_{\rho\oplus\psi}(g)=\trace((\rho\oplus\psi)_g)=\trace(\rho_g)+\trace(\psi_g)=\chi_\rho(g)+\chi_\psi(g).\qedhere
   \]
 \end{proof}
 
@@ -281,10 +282,10 @@ One proves that $\cf(G)$ is a complex vector space.
 	$\rho_g(v_i)=\lambda_iv_i$ for all $i\in\{1,\dots,n\}$. Similarly, 
 	let $\{w_1,\dots,w_m\}$ be a basis of 
 	eigenvectors of $\psi_g$ and $\mu_1,\dots,\mu_m\in\C$ be such that $\psi_g(w_j)=\mu_jw_j$ for all $j\in\{1,\dots,m\}$. Each 
-	$v_i\otimes w_j$ is eigenvector of $(\rho\otimes\psi)_g$ with eigenvalue 
+	$v_i\otimes w_j$ is an eigenvector of $(\rho\otimes\psi)_g$ with eigenvalue 
 	$\lambda_i\mu_j$, as  
 	\[
-		(\rho\otimes\psi)_g(v_i\otimes w_j)=\rho_gv_i\otimes \psi_gw_j=\lambda_iv_i\otimes \mu_jv_j=(\lambda_i\mu_j)v_i\otimes w_j.
+		(\rho\otimes\psi)_g(v_i\otimes w_j)=\rho_gv_i\otimes \psi_gw_j=\lambda_iv_i\otimes \mu_jw_j=(\lambda_i\mu_j)v_i\otimes w_j.
 	\]
 	Thus  
 	$\{v_i\otimes w_j:1\leq i\leq n,1\leq j\leq m\}$ is a basis of eigenvectors and the 
@@ -324,7 +325,7 @@ characters of $G$ and $\lambda\in\C$, we define
     \quad
     (\lambda\chi)(g)=\lambda\chi(g).
 \]
-We can then form linear combinations of characters. These functions, of course, are not necesarilly 
+We can then form linear combinations of characters. These functions, of course, are not necessarily 
 characters. 
 
 \begin{theorem}
@@ -335,24 +336,28 @@ characters.
 \begin{proof}
     Let $S_1,\dots,S_k$ be a complete set of representatives of 
     classes of 
-    simple $\C[G]$-modules. Let 
-    $\Irr(G)=\{\chi_1,\dots,\chi_k\}$. 
-    By Artin--Wedderburn theorem, there is 
+    simple $\C[G]$-modules. For each $i$, let $\chi_i$ be the character of $S_i$.
+    We extend each $\chi_i$ linearly to $\C[G]$.
+    By the Artin--Wedderburn theorem, there is 
     an algebra isomorphism 
-    $f\colon \C[G]\to M_{n_1}(\C)\times\cdots\times M_{n_k}(\C)$, 
+    \[ 
+    f\colon \C[G]\to M_{n_1}(\C)\times\cdots\times M_{n_k}(\C),
+    \] 
     where $\dim S_j=n_j$ for all $j$. Moreover, 
     \[
-    M_{n_j}(\C)\simeq \underbrace{S_j\oplus\cdots\oplus S_j}_{n_j-\text{times}}
+    M_{n_j}(\C)\simeq \underbrace{S_j\oplus\cdots\oplus S_j}_{\text{$n_j$-times}}
     \]
     for all $j$. For each $j$ let $e_j=f^{-1}(I_j)$, where
-    $I_j$ is the identity matrix of $M_{n_j}(\C)$. We claim that 
+    $I_j$ is the element of the direct product whose
+$j$-th component is the identity matrix and whose
+other components are zero. We claim that 
     \[
         \chi_i(e_j)=\begin{cases}
             \dim S_i & \text{if $i=j$,}\\
             0 & \text{otherwise}.
             \end{cases}
     \]
-    In fact, $\chi_i(g)$ is the trace of the action of $g$ on $S_j$. Since 
+    In fact, $\chi_i(g)$ is the trace of the action of $g$ on $S_i$. Since 
     $e_ie_j=0$ if $i\ne j$, it follows that 
     $\chi_i(e_j)=0$ if $i\ne j$. Moreover, $e_j$ acts as the identity on $S_j$, thus
     $\chi_j(e_j)=\dim S_j$. 
@@ -366,7 +371,7 @@ characters.
 
 \begin{theorem}
     Let $G$ be a finite group and $S_1,\dots,S_k$ be the simple
-    $\C[G]$-modules (up to isomorphism). If $V=\oplus_{i=1}^k a_jS_j$, then
+    $\C[G]$-modules (up to isomorphism). If $V=\bigoplus_{i=1}^k a_iS_i$, then
     $\chi_V=\sum a_i\chi_i$, where 
     $\chi_i=\chi_{S_i}$ for all $i$. Moreover, if $U$ and $V$ 
     are $\C[G]$-modules, 
@@ -407,7 +412,7 @@ We will use the following exercise later:
 \end{exercise}
 
 For a finite group $G$ we write $\Irr(G)$ to denote
-the complete set of isomorphism classes of characters of irreducible representations 
+the set of irreducible characters 
 of $G$. 
 
 \begin{exercise}
@@ -426,7 +431,7 @@ is important:
 
 \begin{lemma}
 \label{lem:dimU^G}
-    $\dim U^G=\frac{1}{|G|}\sum_{x\in G}\chi_U(x)$
+    $\dim U^G=\frac{1}{|G|}\sum_{x\in G}\chi_U(x)$.
 \end{lemma}
 
 \begin{proof}
@@ -439,20 +444,21 @@ is important:
     We claim that $\alpha^2=\alpha$.
     Let $g\in G$. Then 
     \begin{gather*}
-    \rho_g(\alpha)=\frac{1}{|G|}\sum_{x\in G}\rho_g\rho_x
+    \rho_g\alpha=\frac{1}{|G|}\sum_{x\in G}\rho_g\rho_x
     =\frac{1}{|G|}\sum_{x\in G}\rho_{gx}=\alpha.
     \shortintertext{Thus}
     \alpha(\alpha(u))=\frac{1}{|G|}\sum_{x\in G}\rho_x(\alpha(u))=\alpha(u)
     \end{gather*}
-    for all $u\in U$. This implies that $\alpha$ has eigenvalues 0 and 1. In fact, 
+    for all $u\in U$. Since $\alpha^2=\alpha$, the map $\alpha$ is
+diagonalizable and its only possible eigenvalues
+are 0 and 1. In fact, 
     if $u\in U$ is an eigenvector of $\alpha$ of eigenvalue $\lambda\in\C$, then 
     \[
     \lambda u=\alpha(u)=\alpha(\alpha(u))=\alpha(\lambda u)=\lambda\alpha(u)=\lambda^2u.
     \]
     Thus $\lambda(\lambda-1)=0$. 
     
-    Let $V$ be the eigenspace of eigenvalue 1. 
-    We now claim that $V=U^G$. Let us first prove that 
+    Let $V=\ker(\alpha-\id_U)$. We now claim that $V=U^G$. Let us first prove that 
     $V\subseteq U^G$. For that purpose, let 
     $v\in V$ and $g\in G$. Then
     \begin{align*}
@@ -478,9 +484,9 @@ is important:
 One proves that 
 the operation 
 \[
-\langle\chi_U,\chi_V\rangle=\frac{1}{|G|}\sum_{g\in G}\chi_U(g)\overline{\chi_V(g)}
+\langle f,g\rangle=\frac{1}{|G|}\sum_{x\in G}f(x)\overline{g(x)}
 \]
-defines an inner product. 
+defines an inner product on $\cf(G)$. 
 
 \begin{theorem}
     Let $G$ be a finite group and $U$ and $V$ be $\C[G]$-modules. 
@@ -502,14 +508,14 @@ defines an inner product.
     (g\cdot f)(u)=g\cdot f(g^{-1}\cdot u)=g\cdot (g^{-1}\cdot f(u))=f(u)
     \]
     for all $u\in U$. Now we prove that $\Hom_G(U,V)\supseteq\Hom(U,V)^G$.
-    Let $f\in\Hom(U,V)^G$. Then $f\colon U\to V$ is a linear such that
+    Let $f\in\Hom(U,V)^G$. Then $f\colon U\to V$ is a linear map such that
     $g\cdot f=f$ for all $g\in G$. Then
     we compute 
     \begin{align*}
     (g\cdot f)(u)=f(u)&\implies 
     g\cdot f(g^{-1}\cdot u)=f(u)\\
     &\implies f(g^{-1}\cdot u)=g^{-1}\cdot f(u)\quad 
-    \text{for all $g\in G$ and $u\in U$}
+    \text{for all $g\in G$ and $u\in U$.}
     \end{align*}
     This means that one has 
     \[
@@ -566,4 +572,4 @@ for $i,j\in\{1,\dots,k\}$.
 \end{example}
 
 Two entries of the character table of Example~\ref{exa:S3} 
-are still unknown. As we further develop the theory of characters, we will discover several tricks that can be used to find these missing entries.
+have been left blank. As we further develop the theory of characters, we will discover several tricks that can be used to find these missing entries.
