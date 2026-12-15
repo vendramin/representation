@@ -11,6 +11,21 @@ at Vrije Universiteit Brussel.
 
 [Here](https://github.com/vendramin/representation/blob/main/notes.pdf) is the PDF.
 
+## Citing
+
+If you want to cite these notes, you may use the following entry:
+
+```
+@misc{vendraminRM,
+    author       = {Vendramin, Leandro},
+    title        = {Representation theory of algebras},
+    note         = {Lecture notes, Vrije Universiteit Brussel},
+    year         = {2026},
+    howpublished = {\url{https://github.com/vendramin/representation}},
+    doi          = {10.5281/zenodo.8297586.}
+}
+```
+
 ## Compiling
 
 - **`make`** — build notes.pdf and dyslexic.pdf
